@@ -662,10 +662,10 @@ function fmtT(x){x=Math.round(x);const h=Math.floor(x/3600),m=Math.floor(x%3600/
 // Each needed part plays as its own clip with YouTube's own start and end. When a clip ends, the next part loads.
 // Parts that touch (gap under 3 s) play as one clip. If YouTube jumps to a saved resume point, we move it back.
 function vpRuns(){const R=[];VP.segs.forEach((s,i)=>{const L=R[R.length-1];if(L&&L.b!=null&&Math.abs(s.a-L.b)<3){L.b=s.b;L.last=i}else R.push({a:s.a,b:s.b,first:i,last:i})});return R}
-function vpGo(i){const auto=$("#vpauto").checked;VP.runs=vpRuns();VP.run=VP.runs.findIndex(r=>i>=r.first&&i<=r.last);const r=VP.runs[VP.run],s=VP.segs[i];
+function vpGo(i){if(!$("#vp").open)return;const auto=$("#vpauto").checked;VP.runs=vpRuns();VP.run=VP.runs.findIndex(r=>i>=r.first&&i<=r.last);const r=VP.runs[VP.run],s=VP.segs[i];
   VP.cur=i;VP.ended=false;VP.want=s.a;VP.fix=0;VP.goAt=Date.now();vpList();vpMsg(`Part ${i+1} of ${VP.segs.length}: ${s.c}`);
   const o={videoId:VP.v.id,startSeconds:s.a};if(auto&&r.b!=null)o.endSeconds=r.b;if(VP.p&&VP.p.loadVideoById)VP.p.loadVideoById(o)}
-function vpState(e){const P=VP.p;if(e.data===1&&VP.want!=null){const t=P.getCurrentTime();if(Math.abs(t-VP.want)>4&&VP.fix<3){VP.fix++;P.seekTo(VP.want,true);return}VP.want=null}
+function vpState(e){const P=VP.p;if(e.data===1&&!$("#vp").open){P.pauseVideo();return}if(e.data===1&&VP.want!=null){const t=P.getCurrentTime();if(Math.abs(t-VP.want)>4&&VP.fix<3){VP.fix++;P.seekTo(VP.want,true);return}VP.want=null}
   if(e.data===0&&$("#vpauto").checked&&!VP.ended&&Date.now()-VP.goAt>2500){const nx=VP.runs[VP.run+1];if(nx){vpGo(nx.first);vpMsg(`Skipped a part you do not need. Part ${nx.first+1} of ${VP.segs.length}: ${VP.segs[nx.first].c}`)}
     else{VP.ended=true;VP.cur=VP.segs.length;vpList();vpMsg("Done. This video has no more parts you need. Close it and go to the next video or question.",1)}}}
 function vpTick(){const P=VP.p;if(!P||!P.getCurrentTime||VP.ended||P.getPlayerState()!==1)return;const t=P.getCurrentTime(),k=VP.segs.findIndex(s=>t>=s.a-1&&(s.b==null||t<s.b));
