@@ -64,7 +64,7 @@ Times come from the chapter list and the captions. Never write a time you did no
 5. Check again that the green circle still gives 2 full questions in each section.
 
 ## Known gaps
-- 40 of 144 definitions are textbook (hashing, 2D arrays, Huffman, Dijkstra, deque, garbage collection, edge types and a few more). Written from the known Lipschutz wording, not checked word by word against the book, so no page numbers.
+- 40 of 145 definitions are textbook (hashing, 2D arrays, Huffman, Dijkstra, deque, garbage collection, edge types and a few more). Written from the known Lipschutz wording, not checked word by word against the book, so no page numbers.
 - Slide mistakes noted in the cards: LQ p2 text swaps front and rear, LQ p28 says "leftmost element" but uses the last leaf.
 - Counting: arrays, heaps and trees in arrays from 1, stacks and queues from 0, height of a single node 0 (LT p2). The AVL picture (LT p17) counts a single node as 1. The balance factor is the same.
 - Some questions have no video clip. 2025 Q3(a) has none.
