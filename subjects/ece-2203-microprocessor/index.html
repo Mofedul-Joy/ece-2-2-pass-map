@@ -731,7 +731,10 @@ function navNow(){const d=$("#dlg");if(d.open&&NAV.topic)return{view:"topic",top
   if(!$("#sres").hidden&&$("#sq").value.trim())return{view:"search",q:$("#sq").value,sS,sT};return{view:curTab()}}
 function navSnap(extra){const d=$("#dlg");history.replaceState({...(history.state||{}),...navNow(),...(extra||{}),y:scrollY,dy:d.open?d.scrollTop:0,dby:d.open?$("#dlg-body").scrollTop:0},"",location.href)}
 function navPush(st){if(NAV.pop)return;if(NAV.snapped)NAV.snapped=false;else navSnap();history.pushState(st,"",navUrl(st.view==="topic"||st.view==="search"?"study":st.view))}
-addEventListener("popstate",e=>{const st=e.state||{view:"study"};NAV.pop=true;
+// Back while a video (or the video chooser) is open closes only that, and keeps the topic and its scroll place.
+addEventListener("popstate",e=>{if(NAV.skip){NAV.skip=false;return}const pl=["#vp","#vpc"].map(q=>$(q)).find(x=>x&&x.open);
+  if(pl){pl.id==="vp"?vpClose():pl.close();NAV.skip=true;setTimeout(()=>NAV.skip=false,600);history.forward();return}
+  const st=e.state||{view:"study"};NAV.pop=true;
   try{if($("#vp").open)vpClose();const vc=$("#vpc");if(vc&&vc.open)vc.close();showTab(TABS.includes(st.view)?st.view:"study");const d=$("#dlg");
     if(st.view==="topic"){if(!d.open||NAV.topic!==st.topic)openTopic(st.topic);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
     else if(d.open){NAV.closing=true;d.close()}
