@@ -146,7 +146,7 @@ vonneu:[
  {t:"CPU execute cycle",s:R`Compute address of next instruction (PC), fetch it to IR, decode and execute, update PC, repeat.`}],
 i386:[
  {t:"80186",s:R`Highly integrated 16 bit processor, twice the performance of 8086. Clock generator, interrupt controller, 2 DMA channels, 3 timers on chip. 1 MB memory.`},
- {t:"80286",s:R`16 bit, 24 address lines (16 MB), 6 times faster than 8086. Two modes: real address mode and virtual address mode (1 GB virtual).`},
+ {t:"80286",s:R`16 bit, 24 address lines (16 MB), 6 times faster than 8086. Two modes: real address mode (only 1 MB) and virtual address mode (16 MB physical, 1 GB virtual).`},
  {t:"80386",s:R`32 bit extension of the 80286, 32 address lines (4 GB). Units: bus, prefetch, decode, execution, segment, page.`},
  {t:"80486",s:R`Faster follow-up of the 80386 with on-chip cache, on-chip FPU and an enhanced bus interface unit.`},
  {t:"Pentium processor",s:R`Intel processor of 1993: 64 bit data bus, 32 bit address bus, two 8 KB caches (code and data), on-chip FPU, superscalar.`},
@@ -177,7 +177,7 @@ linker:[
  {t:"Why the body of a macro has no label",s:R`Each expansion copies the body, so the same label comes many times. Labels must be unique, so the assembler gives an error.`},
  {t:"Necessity of table searching",s:R`The assembler keeps large tables (symbol table) that change often, so finding an entry must be fast.`},
  {t:"Linear search",s:R`Compare the keyword with each entry one by one. Works for unsorted tables. Average N/2 comparisons.`},
- {t:"Binary search",s:R`For sorted tables: compare with the middle entry, keep only the right half, repeat. About $\log_2N$ comparisons.`}],
+ {t:"Binary search",s:R`For sorted tables: compare with the middle entry, keep only the half that can hold the key, repeat until found or the half is empty. About $\log_2N$ comparisons.`}],
 avr:[
  {t:"AVR microcontroller",s:R`8 bit single chip RISC microcontroller with Harvard architecture, with ROM, RAM, EEPROM, timers and I/O ports on chip.`,core:true},
  {t:"AVR registers and data memory",s:R`32 general purpose registers R0 to R31, then I/O memory (SFR), then internal data SRAM.`},
@@ -266,7 +266,7 @@ timer8254:[
  {t:"Mode 5 (hardware triggered strobe)",s:R`A rising edge of GATE starts it. OUT stays high, then goes low for one clock at zero. Retriggerable.`}],
 asm:[
  {t:"Assembly language program",s:R`A program written in mnemonics (MOV, MUL, LOOP) that an assembler changes into machine code.`},
- {t:"Factorial of a number",s:R`$N!=N\times(N-1)!$, $1!=1$. AX = 1, CX = N, repeat MUL CX with LOOP.`}]},
+ {t:"Factorial of a number",s:R`$N!=N\times(N-1)!$, $1!=1$. AX = 1, CX = N, repeat MUL CX with LOOP. N = 0: skip the loop with JCXZ, answer 1.`}]},
 formulas:{
 regs:[
  {n:"Default segment and offset pairs",f:R`\begin{array}{l|l}\text{Code}&CS:IP\\ \text{Stack}&SS:SP,\ SS:BP\\ \text{Data}&DS:BX,\,SI,\,DI\\ \text{String dest.}&ES:DI\end{array}`,w:R`Segment : offset. In string operations the source is DS:SI and the destination is ES:DI. Slides 02A p39 to p48.`},
