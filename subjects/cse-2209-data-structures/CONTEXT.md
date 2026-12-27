@@ -50,7 +50,10 @@ Times come from the chapter list and the captions. Never write a time you did no
 - `videos.js`: `VIDEOS[topic]`, `VGAPS` (gaps of the other videos), `VONE[topic]` {covers, missing} for the one shot, `QVIDS[id]` clips for one question.
 - `o1.js`: slide checklist. `q` = question ids that use those slides. Rows with empty `q` make the Extra circle.
 - `full.js`: crop name to full slide page. `q/<id>.png`: question crop, 1100 px wide. `s/*.png` + `s/dark/`: slide crops. `s/full/`: whole pages.
-- `defs.js`, `short.js`, `ours.js`, `viz.js`, `dksrc.js`: extra tabs and pictures. Empty or nearly empty now.
+- `defs.js`: `DEFS` for the Definitions tab {term, kind "definition" or "theorem", section (usual one), topic, ids (questions that ask it, newest first), text, slides, src, tb?, q?, slip?}. `tb:1` = textbook, not in the slides: the card says so. Without `tb` the card names the teacher found in `src`. `q` = own question line. `slip` = remark on a mistake in the slide.
+- `short.js`: `SHORT` {groups, names, defs, formulas, table}. `defs[topic]` = {t: a DEFS term, s: short line}. `formulas[topic]` = {n, f, w}. In `f` a `\qquad` starts a new line. `table` = best, average, worst time (row with `g` = heading). MISC is left out on purpose.
+- `ours.js`: second source. Empty: there are no class notes for this subject.
+- `viz.js`, `dksrc.js`: extra pictures. Empty or nearly empty now.
 - LaTeX between $ or $$. In JS strings use double backslashes.
 
 ## Add a new year
@@ -61,7 +64,9 @@ Times come from the chapter list and the captions. Never write a time you did no
 5. Check again that the green circle still gives 2 full questions in each section.
 
 ## Known gaps
-- Definitions, Short Definitions and Formulas tabs are empty for this subject.
+- 40 of 145 definitions are textbook (hashing, 2D arrays, Huffman, Dijkstra, deque, garbage collection, edge types and a few more). Written from the known Lipschutz wording, not checked word by word against the book, so no page numbers.
+- Slide mistakes noted in the cards: LQ p2 text swaps front and rear, LQ p28 says "leftmost element" but uses the last leaf.
+- Counting: arrays, heaps and trees in arrays from 1, stacks and queues from 0, height of a single node 0 (LT p2). The AVL picture (LT p17) counts a single node as 1. The balance factor is the same.
 - Some questions have no video clip. 2025 Q3(a) has none.
 - Figures read from scans, less sure: 2022 Q5(b) weight B to C read as 8; 2023 Q7(b) target read as E; four arrows in 2022 Q7(b).
 - 2025 Q4(d) does not say which elements to insert again. We use all 10 and also give the tree for the 7 left. Q7(b) names no collision method. We give linear probing and chaining.
