@@ -4,7 +4,7 @@
 (function(){const R=String.raw,im=(f,a)=>a.map(n=>`X-${f}-${n}.png`);
 window.X1=[
 {s:"A",f:"R1",p:[25,25],t:"GEN",w:"Two short dc generator problems: emf with lap and wave winding, and load current of a shunt generator",img:im("R1",[25]),
- note:R`<p><b>(v)</b> Lap: $E=\frac{\phi ZN}{60}\cdot\frac{P}{a}=\frac{0.05\times500\times1200}{60}\cdot\frac88=500$ V. Wave ($a=2$) for the same 500 V: $N=300$ rpm. Both match the slide.</p><p><b>(vi)</b> $I_a=\frac{127-120}{0.02}=350$ A, $I_{sh}=\frac{120}{15}=8$ A, so $I_L=350-8=342$ A. The slide prints 350.5 A, which does not match its own data. Ask Robin Sir before the exam.</p><p>The red question at the bottom is not extra. It was asked in 2024 Q1(c).</p>`},
+ note:R`<p><b>(v)</b> Lap: $E=\frac{\phi ZN}{60}\cdot\frac{P}{a}=\frac{0.05\times500\times1200}{60}\cdot\frac88=500$ V. Wave ($a=2$) for the same 500 V: $N=300$ rpm. Both match the slide.</p><p><b>(vi)</b> $I_a=\frac{127-120}{0.02}=350$ A, $I_{sh}=\frac{120}{15}=8$ A, so $I_L=350-8=342$ A. The slide prints 350.5 A, which does not match its own data. Ask Robin Sir before the exam.</p><p>The red question at the bottom is not extra. It was asked in 2024 Q1(c), with 230 V, not 220 V.</p>`},
 {s:"A",f:"R5",p:[27,28],t:"IM",w:"Full load torque and starting torque compared with maximum torque",img:im("R5",[27,28]),
  note:R`<p>With $a=R_2/X_2$: $\frac{T}{T_{max}}=\frac{2as}{a^2+s^2}$ at slip $s$. At start $s=1$, so $\frac{T_{st}}{T_{max}}=\frac{2a}{1+a^2}$. If $a=1$ the starting torque is the maximum torque.</p>`},
 {s:"A",f:"R5",p:[29,30],t:"IM",w:"Two solved examples: extra rotor resistance for a wanted starting torque",img:im("R5",[29,30]),

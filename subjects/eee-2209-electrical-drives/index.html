@@ -651,7 +651,7 @@ function vpList(){$("#vpl").innerHTML=VP.segs.map((s,i)=>`<li data-i="${i}" clas
 function fmtT(x){x=Math.round(x);const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")}
 // Each needed part plays as its own clip with YouTube's own start and end. When a clip ends, the next part loads.
 // Parts that touch (gap under 3 s) play as one clip. If YouTube jumps to a saved resume point, we move it back.
-function vpRuns(){const R=[];VP.segs.forEach((s,i)=>{const L=R[R.length-1];if(L&&L.b!=null&&s.a-L.b<3){L.b=s.b;L.last=i}else R.push({a:s.a,b:s.b,first:i,last:i})});return R}
+function vpRuns(){const R=[];VP.segs.forEach((s,i)=>{const L=R[R.length-1];if(L&&L.b!=null&&Math.abs(s.a-L.b)<3){L.b=s.b;L.last=i}else R.push({a:s.a,b:s.b,first:i,last:i})});return R}
 function vpGo(i){const auto=$("#vpauto").checked;VP.runs=vpRuns();VP.run=VP.runs.findIndex(r=>i>=r.first&&i<=r.last);const r=VP.runs[VP.run],s=VP.segs[i];
   VP.cur=i;VP.ended=false;VP.want=s.a;VP.fix=0;VP.goAt=Date.now();vpList();vpMsg(`Part ${i+1} of ${VP.segs.length}: ${s.c}`);
   const o={videoId:VP.v.id,startSeconds:s.a};if(auto&&r.b!=null)o.endSeconds=r.b;if(VP.p&&VP.p.loadVideoById)VP.p.loadVideoById(o)}
@@ -748,7 +748,10 @@ function navNow(){const d=$("#dlg");if(d.open&&NAV.topic)return{view:"topic",top
   if(!$("#sres").hidden&&$("#sq").value.trim())return{view:"search",q:$("#sq").value,sS,sT};return{view:curTab()}}
 function navSnap(extra){const d=$("#dlg");history.replaceState({...(history.state||{}),...navNow(),...(extra||{}),y:scrollY,dy:d.open?d.scrollTop:0,dby:d.open?$("#dlg-body").scrollTop:0},"",location.href)}
 function navPush(st){if(NAV.pop)return;if(NAV.snapped)NAV.snapped=false;else navSnap();history.pushState(st,"",navUrl(st.view==="topic"||st.view==="extra"||st.view==="search"?"study":st.view))}
-addEventListener("popstate",e=>{const st=e.state||{view:"study"};NAV.pop=true;
+// Back while a video (or the video chooser) is open closes only that, and keeps the topic and its scroll place.
+addEventListener("popstate",e=>{if(NAV.skip){NAV.skip=false;return}const pl=["#vp","#vpc"].map(q=>$(q)).find(x=>x&&x.open);
+  if(pl){pl.id==="vp"?vpClose():pl.close();NAV.skip=true;setTimeout(()=>NAV.skip=false,600);history.forward();return}
+  const st=e.state||{view:"study"};NAV.pop=true;
   try{showTab(TABS.includes(st.view)?st.view:"study");const d=$("#dlg");
     if(st.view==="topic"){if(!d.open||NAV.topic!==st.topic)openTopic(st.topic);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
     else if(st.view==="extra"){if(!d.open||NAV.extra!==st.sec)openExtra(st.sec);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
