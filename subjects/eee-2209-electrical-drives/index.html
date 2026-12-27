@@ -62,11 +62,15 @@ svg.map{width:100%;height:auto;display:block}
 figure.sl{margin:8px 0}
 figure.sl img.slide{margin:0}
 figure.sl img.dk{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.sl:not(.orig) img.lt{display:none}:root:not([data-theme="light"]) figure.sl:not(.orig) img.dk{display:block}:root:not([data-theme="light"]) figure.sl .ob{display:inline}}
-:root[data-theme="dark"] figure.sl:not(.orig) img.lt{display:none}:root[data-theme="dark"] figure.sl:not(.orig) img.dk{display:block}:root[data-theme="dark"] figure.sl .ob{display:inline}
-figure.sl figcaption{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:4px}
-figure.sl figcaption a,figure.sl .ob{color:var(--safe);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
-figure.sl .ob{display:none !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.sl:not(.orig) img.lt{display:none}:root:not([data-theme="light"]) figure.sl:not(.orig) img.dk{display:block}}
+:root[data-theme="dark"] figure.sl:not(.orig) img.lt{display:none}:root[data-theme="dark"] figure.sl:not(.orig) img.dk{display:block}
+figure.sl figcaption{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+figure.sl figcaption a,figure.sl .ob,figure.sl .vw{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:10px;border:2px solid var(--safe);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2}
+figure.sl figcaption a:hover,figure.sl .ob:hover{background:var(--safe);color:#fff}figure.sl .ob[aria-pressed="true"]{background:var(--safe);color:#fff}
+figure.sl .ob{display:none}figure.sl[data-o="dk"] .ob{display:inline-flex}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.sl[data-o="dk"] .ob{display:none}:root:not([data-theme="light"]) figure.sl[data-o="lt"] .ob{display:inline-flex}}
+:root[data-theme="dark"] figure.sl[data-o="dk"] .ob{display:none}:root[data-theme="dark"] figure.sl[data-o="lt"] .ob{display:inline-flex}
+figure.sl.orig[data-o="lt"] img.dk{display:none!important}figure.sl.orig[data-o="lt"] img.lt{display:block!important}figure.sl.orig[data-o="dk"] img.lt{display:none!important}figure.sl.orig[data-o="dk"] img.dk{display:block!important}
 [hidden]{display:none !important}
 .srch{position:relative;margin:4px 4px 10px;padding:14px 14px 14px;border:1px solid color-mix(in srgb,var(--pass) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--pass-soft),color-mix(in srgb,var(--safe-soft) 70%,transparent))}
 .srch .sh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-family:var(--f-head);font-size:18px;font-weight:700;color:var(--ink)}
@@ -220,6 +224,16 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .gapbox ul{margin:8px 0 0;padding-left:18px}.gapbox li{margin:6px 0}
 .gapgo{margin-left:6px;font:inherit;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;border:1px solid var(--safe);background:transparent;color:inherit;cursor:pointer}
 .vid .meta{font-size:13px;color:var(--muted)}
+.qvid{margin:10px 0 4px;display:flex;flex-direction:column;gap:8px}
+.qa2{margin-top:6px}
+.qw{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;margin:0 10px 6px 0;border:2px solid var(--safe);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.qw:hover,figure.sl .vw:hover{background:var(--safe);color:#fff}
+#vpc{max-width:min(560px,94vw);width:100%;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:14px}#vpc::backdrop{background:rgba(0,0,0,.55)}#vpc .vph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.qsec{margin:10px 0 14px;border-style:dashed;background:transparent}
+.qvh{font-weight:700;font-size:14px;color:var(--safe)}
+.qvb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--safe);border-radius:10px;background:var(--safe-soft);color:inherit;font:inherit;cursor:pointer}
+.qvb:hover{filter:brightness(1.08)}.qvb b{font-size:15px}
+.qvt{font-family:var(--f-mono);font-size:13px;opacity:.85}.qvc{font-size:13.5px;opacity:.9}
 .seg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
 .seg a{font-family:var(--f-mono);font-size:13px;color:var(--safe);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
 .seg a:hover{border-color:var(--safe)}
@@ -245,6 +259,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .o1box .pg{font-family:var(--f-mono);font-size:13px;color:var(--yel);white-space:nowrap}.o1box .qb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 26px}
 .o1box button.og,.o1box a.og{font:inherit;font-size:13px;padding:3px 9px;border-radius:6px;border:1px solid var(--yel);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none}
 .q.o1{border-left:4px solid var(--yel)!important}.o1b{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;background:var(--yel-soft);color:var(--yel);border:1px solid var(--yel);font-size:12px;font-weight:600}
+.x1box{background:var(--panel);border:1px solid var(--line)}.x1box img.slide{max-width:100%;height:auto;border-radius:8px}.x1box .x1n{margin:4px 0 0 26px;font-size:14px}.x1box .x1n p{margin:4px 0}.x1box details{margin:6px 0 0 26px}@media (max-width:520px){.x1box .x1n,.x1box details,.x1box .qb{margin-left:0}}.x1miss{font-size:13px;color:var(--muted)}
 #o1guide{margin-top:12px}.dot.yel{box-shadow:0 0 0 3px var(--yel)}
 .warn{background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn);padding:6px 10px;border-radius:6px;font-size:14px}
 table.t{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:6px 0;display:block;overflow-x:auto;max-width:100%}
@@ -355,6 +370,8 @@ details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);fo
 <script src="groups.js"></script>
 <script src="viz.js"></script>
 <script src="full.js"></script>
+<script src="dksrc.js"></script>
+<script src="extra.js"></script>
 <script src="notes.js"></script>
 <script src="defs.js"></script>
 <script src="ours.js"></script>
@@ -412,6 +429,20 @@ const O1=[
 const O1T=new Set(O1.map(r=>r.t)),o1Pg=r=>r.p[0]===r.p[1]?"p"+r.p[0]:`p${r.p[0]} to ${r.p[1]}`;
 const O1Q={};O1.forEach(r=>r.q.forEach(i=>(O1Q[i]=O1Q[i]||[]).push(o1Pg(r))));
 let o1done=store.get("e2209-o1")||{};
+// Extra slides (extra.js): teachers' pages no past question asks. Own list, own saved ticks (e2209-x1).
+const X1=window.X1||[],x1K=r=>r.f+"-"+r.p[0],x1Pg=r=>r.f+" "+(r.pg?"p"+r.pg.join(", p"):r.p[0]===r.p[1]?"p"+r.p[0]:`p${r.p[0]} to ${r.p[1]}`),X1S={A:"Robin Sir",B:"Sajjad Sir"};
+let x1done=store.get("e2209-x1")||{};
+const x1N=a=>{const L=X1.filter(r=>r.s===a);return[L.filter(r=>x1done[x1K(r)]).length,L.length]};
+function openExtra(a){if(!X1S[a])return;if(!NAV.pop&&!($("#dlg").open&&NAV.extra===a))navPush({view:"extra",sec:a});NAV.topic=null;NAV.extra=a;const L=X1.filter(r=>r.s===a);
+  $("#dlg-title").textContent=`Extra slides: ${X1S[a]}, Section ${a}`;
+  $("#dlg-body").innerHTML=`<p class="why">No past question (2015 to 2025) asks these pages. Read them after the main circles. Tick each one when done.</p><p class="warn">The pictures come from Yaad Bhai's marked copy of the slides, so his pen marks are on them. We do not have the clean slides.</p>
+  <p class="gs"><b id="x1c">${x1N(a).join(" of ")}</b> done</p><div class="o1box x1box"><ol>${L.map(r=>{const k=x1K(r),ok=!!x1done[k],T=TOPICS.find(t=>t.id===r.t);return `<li class="${ok?"ok":""}" data-x1="${k}"><label><input type="checkbox" data-x1k="${k}" ${ok?"checked":""}><span class="ow"><span class="pg">${x1Pg(r)}</span> ${esc(r.w)}</span></label><div class="x1n">${r.note||""}</div>
+  <details class="more"><summary>Show the slides (${r.img.length})</summary>${r.img.map(i=>`<img class="slide" src="s/${i}" alt="${esc(x1Pg(r)+": "+r.w)}" loading="lazy">`).join("")}</details><div class="qb"><button class="og" data-x1t="${r.t}">${esc(T?T.name:r.t)} circle ↗</button></div></li>`}).join("")}</ol></div>
+  <p class="x1miss">Pages missing in that copy, so not checked: ${esc((window.X1MISS||{})[a]||"")}. Title and syllabus pages are left out.</p>`;
+  const B=$("#dlg-body");slides(B);B.querySelectorAll("[data-x1k]").forEach(c=>c.onchange=()=>{x1done[c.dataset.x1k]=c.checked;store.set("e2209-x1",x1done);c.closest("li").classList.toggle("ok",c.checked);$("#x1c").textContent=x1N(a).join(" of ");drawMap()});
+  B.querySelectorAll("[data-x1t]").forEach(b=>b.onclick=()=>openTopic(b.dataset.x1t));
+  try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
+  const d=$("#dlg");if(!d.open)d.showModal();B.scrollTop=0;d.scrollTop=0}
 function o1Rows(rows,home){return `<ol>${rows.map(r=>{const k=O1.indexOf(r),ok=!!o1done[k];return `<li class="${ok?"ok":""}" data-o1="${k}"><label><input type="checkbox" data-o1k="${k}" ${ok?"checked":""}><span class="ow"><span class="pg">${o1Pg(r)}</span> ${esc(r.w)}${home?` · <i>${esc(TOPICS.find(t=>t.id===r.t).short.join(" "))} circle</i>`:""}</span></label>
   <div class="qb">${home?`<button class="og" data-o1open="${k}">Open circle ↗</button>`:""}${r.q.map(i=>{const q=byId(i);return q?`<button class="og" data-goq="${i}">${q.year} Q${esc(q.q)} ↓</button>`:""}).join("")}${home?"":`${[...Array(r.p[1]-r.p[0]+1)].map((_,j)=>`<a class="og" href="s/full/O1-${r.p[0]+j}.jpg" target="_blank" rel="noopener">Note page ${r.p[0]+j}</a>`).join("")}`}</div>
   ${!home&&r.note?`<div style="margin:6px 0 0 26px">${esc(r.note)}</div>`:""}${!home&&r.img?`<details style="margin:6px 0 0 26px"><summary>Show the note picture</summary><img class="slide" src="s/${r.img}.png" alt="${esc(r.w)}"></details>`:""}</li>`}).join("")}</ol>`}
@@ -454,7 +485,12 @@ function drawMap(){
     g.addEventListener("click",()=>openTopic(t.id));
     g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTopic(t.id)}});
   });
-  $("#legend").innerHTML=Object.values(RINGS).map(R=>`<span><i class="dot" style="background:var(${R.c})"></i>${R.name}: ${R.tag}</span>`).join("")+`<span><i class="dot" style="background:var(--red)"></i>Red layer: Sajjad Sir's part. Only solve the ${YTXT} questions</span><span><i class="dot" style="background:var(--yel)"></i>Yellow layer: class note (Alternator note)</span><span>mk = total marks in the ${YTXT} papers</span>`;
+  [["A",CX-80],["B",CX+34]].forEach(([a,x])=>{const [nd,n]=x1N(a);if(!n)return;const y=CY-260,g=el("g",{class:"node",tabindex:0,role:"button","aria-label":`Extra slides, Section ${a}, ${X1S[a]}. ${nd} of ${n} done.`},svg);
+    el("circle",{class:"n",cx:x,cy:y,r:46,fill:css("--panel"),stroke:css("--muted"),"stroke-width":3,"stroke-dasharray":"3 7","stroke-linecap":"round"},g);
+    [["Extra",18,600,-14],["slides "+a,15,400,6]].forEach(([t,fs,w,dy])=>{const e=el("text",{x,y:y+dy,"text-anchor":"middle","font-size":fs,"font-weight":w},g);e.textContent=t});
+    const b=el("text",{x,y:y+27,"text-anchor":"middle","font-size":14,style:"fill:var(--muted);font-family:var(--f-mono)"},g);b.textContent=`${nd}/${n}`;
+    g.addEventListener("click",()=>openExtra(a));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openExtra(a)}})});
+  $("#legend").innerHTML=Object.values(RINGS).map(R=>`<span><i class="dot" style="background:var(${R.c})"></i>${R.name}: ${R.tag}</span>`).join("")+`<span><i class="dot" style="background:var(--red)"></i>Red layer: Sajjad Sir's part. Only solve the ${YTXT} questions</span><span><i class="dot" style="background:var(--yel)"></i>Yellow layer: class note (Alternator note)</span><span>Dotted "Extra slides" circles: slide pages no past question asks</span><span>mk = total marks in the ${YTXT} papers</span>`;
 }
 const GOALS=[{k:"pass",name:"Core (ring 1): 4 questions",rings:["pass"],c:"--pass"},{k:"good",name:"3 questions per section (rings 1 + 2)",rings:["pass","safe"],c:"--safe"}];
 let exam=store.get("e2209-exam")||"";if(exam&&new Date(exam+"T23:59")<Date.now())exam=""; // each reader sets their own date
@@ -511,11 +547,34 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const NOTE=id=>(window.NOTES||{})[id],hasSol=q=>!!(q&&(q.sol||NOTE(q.id)));
 function solHTML(q){const n=NOTE(q.id);if(!n)return q.sol;const w=q.sol||n.work;
   return `<p class="src">Source: ${esc(n.src||"")}</p>${n.slides?`<h4>From the slides and notes</h4>${n.slides}`:""}${w?`<h4>Worked solution</h4>${w}`:""}${n.write||""}`}
+// Per-question video clips: QVIDS[id]=[{id,title,teacher,lang,segments:[{start,end,covers}]}]. Plays only the needed parts.
+// After each answer section (one slide or a group of slides), a "Hard to follow?" button that plays the matching clip.
+const nk=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,"");
+function secVids(root,id){const M=(window.QSEC||{})[id];if(!M)return;const H=[...root.querySelectorAll("h4")].filter(h=>!h.closest(".viz"));
+  H.forEach((h,k)=>{const v=M[nk(h.textContent)];if(!v)return;const nx=H[k+1];if([...root.querySelectorAll("figure.sl[data-sec]")].some(x=>x.dataset.sec===nk(h.textContent)))return;
+    const b=document.createElement("button");b.type="button";b.className="qvb qsec";b.innerHTML=`<b>Hard to follow? Watch this part</b><span class="qvt">${esc(v.teacher||v.ch||"")} · ${v.segments.map(x=>esc(x.start)+" to "+esc(x.end)).join(", ")}${v.lang?" · "+esc(v.lang):""}</span><span class="qvc">${v.segments.map(x=>esc(x.covers||"")).join(" · ")}</span>`;
+    b.onclick=()=>vpOpen(v,0);
+    if(nx&&nx.parentNode)nx.parentNode.insertBefore(b,nx);else{let e=h;while(e.parentNode&&e.parentNode!==root)e=e.parentNode;const viz=root.querySelector("section.viz");viz&&viz.parentNode===root?root.insertBefore(b,viz):(e.parentNode===root?root.appendChild(b):h.parentNode.appendChild(b))}})}
+function QW(id){const L=(window.QVIDS||{})[id];return L&&L.length?`<button class="qw" type="button" data-qw="${esc(id)}">▶ ${L.length>1?`Watch videos (${L.length})`:"Watch video"}</button>`:""}
+// Watch: one clip plays at once; several open a chooser.
+function vWatch(id,sec){if(sec)return vpOpen(sec,0);const L=(window.QVIDS||{})[id]||[];if(L.length===1)return vpOpen(L[0],0);if(!L.length)return;
+  let d=$("#vpc");if(!d){d=document.createElement("dialog");d.id="vpc";d.setAttribute("aria-label","Choose a video");document.body.append(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  d.innerHTML=`<div class="vph"><b>Videos for this question · watch in order</b><button class="x" type="button" aria-label="Close">✕</button></div>${QVB(id).replace(/<div class="qvh">[\s\S]*?<\/div>/,"")}`;
+  d.querySelector(".x").onclick=()=>d.close();d.querySelectorAll(".qvb").forEach(b=>b.addEventListener("click",()=>d.close()));d.showModal()}
+function figSec(fig,id){const M=(window.QSEC||{})[id];if(!M)return null;const root=fig.closest(".sol");let h=null;
+  root.querySelectorAll("h4").forEach(x=>{if(x.compareDocumentPosition(fig)&Node.DOCUMENT_POSITION_FOLLOWING)h=x});const k=h&&nk(h.textContent);return k&&M[k]?{k,v:M[k]}:null}
+function QVB(id){const L=(window.QVIDS||{})[id];if(!L||!L.length)return "";
+  return `<div class="qvid"><div class="qvh">▶ Video answer for this question${L.length>1?` · ${L.length} videos, watch in order`:""}</div>${L.map((v,i)=>{const S=v.segments,t=S.reduce((a,s)=>a+toSec(s.end)-toSec(s.start),0);
+  return `<button class="qvb" type="button" data-qv="${esc(id)}" data-vi="${i}"><b>${L.length>1?`${i+1}. `:""}${esc(v.teacher||v.ch||"")}</b><span class="qvt">${S.map(s=>esc(s.start)+" to "+esc(s.end)).join(", ")} · ${Math.max(1,Math.round(t/60))} min${v.lang?" · "+esc(v.lang):""}</span><span class="qvc">${S.map(s=>esc(s.covers||"")).join(" · ")}</span></button>`}).join("")}</div>`}
+// A group card gets the clips of all its 2023 to 2025 parts in one list (older parts only when the new ones have none).
+function gClips(g){const Q=window.QVIDS||{},k="g-"+g.ids[0];if(!Q[k]){const n=g.ids.filter(i=>Q[i]&&+i.slice(0,4)>=2023),L=[];
+  (n.length?n:g.ids.filter(i=>Q[i])).forEach(i=>Q[i].forEach(c=>{const o=L.find(x=>x.id===c.id);if(!o)L.push({...c,segments:[...c.segments]});else c.segments.forEach(s=>o.segments.some(x=>x.start===s.start)||o.segments.push(s))}));
+  L.forEach(c=>c.segments.sort((a,b)=>toSec(a.start)-toSec(b.start)));if(!L.length)return "";Q[k]=L}return k}
 function qCard(q){
   const has=hasSol(q);
   return `<div class="q${O1Q[q.id]?" o1":""}" data-qid="${esc(q.id)}"><div class="qh"><span>${q.year} · Q${esc(q.q)}${O1Q[q.id]?`<span class="o1b">Class note ${O1Q[q.id].join(", ")}</span>`:""}</span><span>${q.marks} marks</span></div>
   <img src="q/${q.id}.png" alt="${esc(q.text||`${q.year} question ${q.q}`)}" loading="lazy">${typed(q)}
-  <div class="qa">${has?`<button class="reveal" aria-expanded="false">Show solution</button><div class="sol" hidden data-sol="${esc(q.id)}"></div>`:`<span class="nosol">No written solution yet. Use the same steps as the solved ${q.topic} questions above.</span>`}</div></div>`;
+  <div class="qa">${QW(q.id)}${has?`<button class="reveal" aria-expanded="false">Show solution</button><div class="sol" hidden data-sol="${esc(q.id)}"></div>`:`<span class="nosol">No written solution yet. Use the same steps as the solved ${q.topic} questions above.</span>`}</div></div>`;
 }
 const typed=q=>q.typed?`<p class="gap" style="padding:0 12px"><b>Typed copy (pen marks on the scan):</b> ${esc(q.text)}</p>`:"";
 const byId=id=>allQ().find(x=>x.id===id);
@@ -525,7 +584,7 @@ function gCard(g){
   return `<div class="q grp${o1g.length?" o1":""}" data-qids="${esc(g.ids.join(" "))}"><div class="qh"><span>Asked ${ms.length} times · ${ms.map(m=>m.year+" Q"+esc(m.q)).join(", ")}${o1g.length?`<span class="o1b">Class note ${o1g.join(", ")}</span>`:""}</span><span>${f.marks} marks</span></div>
   ${ms.map((m,i)=>`${i?`<div class="qv">${m.year} · Q${esc(m.q)} · ${m.marks} marks</div>`:""}<img src="q/${m.id}.png" alt="${esc(m.text||"")}" loading="lazy">${typed(m)}`).join("")}
   ${g.gap?`<p class="gap warn">Not fully covered: ${esc(g.gap)}</p>`:""}
-  <div class="qa">${has?`<button class="reveal" aria-expanded="false">Show solution (${(g.also||[]).length?`${a.year} Q${esc(a.q)}`:`one for all ${ms.length}`})</button><div class="sol" hidden data-sol="${esc(a.id)}"></div>${(g.also||[]).map(byId).filter(hasSol).map(m=>`<div><button class="reveal" data-lbl="Show the ${m.year} Q${esc(m.q)} answer" aria-expanded="false">Show the ${m.year} Q${esc(m.q)} answer</button><div class="sol" hidden data-sol="${esc(m.id)}"></div></div>`).join("")}`:`<span class="nosol">No written solution yet.</span>`}</div></div>`;
+  <div class="qa">${QW(gClips(g))}${has?`<button class="reveal" aria-expanded="false">Show solution (${(g.also||[]).length?`${a.year} Q${esc(a.q)}`:`one for all ${ms.length}`})</button><div class="sol" hidden data-sol="${esc(a.id)}"></div>${(g.also||[]).map(byId).filter(hasSol).map(m=>`<div><button class="reveal" data-lbl="Show the ${m.year} Q${esc(m.q)} answer" aria-expanded="false">Show the ${m.year} Q${esc(m.q)} answer</button><div class="sol" hidden data-sol="${esc(m.id)}"></div></div>`).join("")}`:`<span class="nosol">No written solution yet.</span>`}</div></div>`;
 }
 function cards(list){
   const G=(window.GROUPS||[]),seen=new Set(),out=[];
@@ -534,7 +593,7 @@ function cards(list){
   return out.join("");
 }
 function openTopic(id){
-  if(!NAV.pop&&!($("#dlg").open&&NAV.topic===id))navPush({view:"topic",topic:id});NAV.topic=id;
+  if(!NAV.pop&&!($("#dlg").open&&NAV.topic===id))navPush({view:"topic",topic:id});NAV.topic=id;NAV.extra=null;
   const t=TOPICS.find(x=>x.id===id),R=RINGS[t.ring],qs=qsFor(id);
   const mainIds=new Set(qs.filter(q=>q.main).map(q=>q.id)),inMain=q=>mainIds.has(q.id)||(window.GROUPS||[]).some(g=>g.ids.includes(q.id)&&g.ids.some(i=>mainIds.has(i)));
   const main=qs.filter(inMain).sort((a,b)=>b.year-a.year),old=qs.filter(q=>!inMain(q)).sort((a,b)=>b.year-a.year);
@@ -555,27 +614,31 @@ function openTopic(id){
    <div class="share">${t.ring==="pass"?`<span style="color:var(--pass)">Core: ${pct(share(GOALS[0],id))} of ring 1</span>`:""}${["pass","safe"].includes(t.ring)?`<span style="color:var(--safe)">3 questions: ${pct(share(GOALS[1],id))} of goal</span>`:`<span>${t.ring==="bonus"?"4th question topic. Only after rings 1 and 2.":"Rare. Skip."}</span>`}<span>Time: about ${fh(t.h||0)}</span></div>
    ${redT(id)?`<div class="redbox"><b>Sajjad Sir's part: only the last ${YRS.length} papers.</b> Solve the ${YTXT} questions in Step 2. Skip the ${OLDSPAN} practice.</div>`:""}${O1T.has(id)?`<div class="o1box"><b>Class note (Alternator note) in this circle: ${O1.filter(r=>r.t===id).map(o1Pg).join(", ")}.</b> This was taught in class. Study each part from the yellow questions. Tick it when done.${o1Rows(O1.filter(r=>r.t===id),false)}</div>`:""}<label class="donebox"><input type="checkbox" id="donechk" ${done[id]?"checked":""}> I finished this topic</label>
    <section><div class="step-h"><span class="k">Step 1</span><h3>Watch</h3></div><div class="qs">${vh2}</div></section>
-   <section><div class="step-h"><span class="k">Step 2</span><h3>Solve: ${YTXT}</h3></div><div class="qs${redT(id)?" redq":""}">${cards(main)||'<p class="nosol">No ${YTXT} question on this topic.</p>'}</div></section>
+   <section><div class="step-h"><span class="k">Step 2</span><h3>Solve: ${YTXT}</h3></div><div class="qs${redT(id)?" redq":""}">${cards(main)||`<p class="nosol">No ${YTXT} question on this topic.</p>`}</div></section>
    ${old.length?`<details class="more"><summary>More practice: ${OLDSPAN} (${old.length})${redT(id)?" · not needed for Sajjad Sir's part":""}</summary><div class="qs">${cards(old)}</div></details>`:""}`;
   $("#dlg-body").querySelectorAll(".reveal").forEach(b=>b.onclick=()=>{
     const s=b.nextElementSibling,open=s.hidden;
-    if(open&&!s.dataset.r){const q=allQ().find(x=>x.id===s.dataset.sol);s.innerHTML=solHTML(q)+((window.VIZ||{})[q.id]?`<section class="viz"><h4>Memory picture</h4>${window.VIZ[q.id]}</section>`:"");{const seen=new Set();s.querySelectorAll("img.slide").forEach(i=>{const k=i.getAttribute("src");seen.has(k)?i.remove():seen.add(k)})}figs(s);slides(s);try{renderMathInElement(s,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}s.dataset.r=1}
+    if(open&&!s.dataset.r){const q=allQ().find(x=>x.id===s.dataset.sol);s.innerHTML=solHTML(q)+((window.VIZ||{})[q.id]?`<section class="viz"><h4>Memory picture</h4>${window.VIZ[q.id]}</section>`:"");{const seen=new Set();s.querySelectorAll("img.slide").forEach(i=>{const k=i.getAttribute("src");seen.has(k)?i.remove():seen.add(k)})}figs(s);slides(s);secVids(s,q.id);try{renderMathInElement(s,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}s.dataset.r=1}
     s.hidden=!open;b.dataset.lbl=b.dataset.lbl||b.textContent;b.textContent=open?"Hide solution":b.dataset.lbl;b.setAttribute("aria-expanded",open)});
   $("#dlg-body").querySelectorAll(".gapgo").forEach(b=>b.onclick=()=>bump($("#dlg-body").querySelector(`.vid[data-vid="${b.dataset.go}"]`)));
   o1Wire($("#dlg-body"));slides($("#dlg-body .o1box")||document.createElement("div"));
   $("#donechk").onchange=e=>{done[id]=e.target.checked;store.set("e2209-done",done);drawAll()};
   const d=$("#dlg");if(!d.open)d.showModal();$("#dlg-body").scrollTop=0;d.scrollTop=0;
 }
+document.addEventListener("click",e=>{const w=e.target.closest(".qw[data-qw]");if(w)vWatch(w.dataset.qw);const b=e.target.closest(".qvb[data-qv]");if(b){const v=((window.QVIDS||{})[b.dataset.qv]||[])[+b.dataset.vi];if(v)vpOpen(v,0)}});
 function slides(root){
   root.querySelectorAll("img.slide").forEach(im=>{
     if(im.closest("figure.sl"))return;
     const f=(im.getAttribute("src")||"").replace(/^s\//,""),full=(window.FULL||{})[f];
-    const fig=document.createElement("figure");fig.className="sl";
+    const fig=document.createElement("figure");fig.className="sl";fig.dataset.o=(window.DKSRC||[]).includes(f)?"dk":"lt";
     const dk=im.cloneNode();dk.className="slide dk";dk.src="s/dark/"+f;dk.loading="lazy";im.classList.add("lt");
     im.replaceWith(fig);fig.append(im,dk);
     const cap=document.createElement("figcaption");
-    cap.innerHTML=`${full?`<a href="s/full/${full}" target="_blank" rel="noopener">See full page</a>`:""}<button class="ob" type="button">Show original colours</button>`;
-    cap.querySelector(".ob").onclick=e=>{const o=fig.classList.toggle("orig");e.target.textContent=o?"Show dark version":"Show original colours"};
+    cap.innerHTML=`${full?`<a href="s/full/${full}" target="_blank" rel="noopener">↗ Open full page</a>`:""}<button class="ob" type="button" aria-pressed="false">◐ See actual colours</button>`;
+    const qs=fig.closest(".sol[data-sol]"),qid=qs&&qs.dataset.sol;
+    if(qid&&((window.QVIDS||{})[qid]||[]).length){const sec=figSec(fig,qid),L=window.QVIDS[qid],b=document.createElement("button");b.type="button";b.className="vw";if(sec)fig.dataset.sec=sec.k;
+      b.textContent=sec?`▶ Watch this part (${sec.v.segments[0].start} to ${sec.v.segments[sec.v.segments.length-1].end})`:L.length>1?`▶ Watch videos (${L.length})`:"▶ Watch video";b.onclick=()=>vWatch(qid,sec&&sec.v);cap.append(b)}
+    cap.querySelector(".ob").onclick=e=>{const o=fig.classList.toggle("orig"),b=e.currentTarget;b.setAttribute("aria-pressed",o);b.textContent=o?"◐ Back to page colours":"◐ See actual colours"};
     fig.append(cap);
   });
 }
@@ -638,7 +701,7 @@ const srcTag=d=>/^Textbook/.test(d.src||"")?"Textbook":/^(Robin|Sajjad)/.test(d.
 let DL=null;const TORD=TOPICS.filter(t=>t.ring!=="opt").map(t=>t.id);
 function defList(){if(DL)return DL;const O=window.OURS||[],D=window.DEFS||[];const used=new Set(O.map(o=>o.defs).filter(Boolean));
   const tops=[...TORD];[...O,...D].forEach(x=>{if(!tops.includes(x.topic))tops.push(x.topic)});DL=[];
-  tops.forEach(t=>{O.forEach((o,i)=>{if(o.topic!==t)return;const di=o.defs?D.findIndex(d=>d.term===o.defs):-1;DL.push({...o,k:"o"+i,ours:1,section:isA(o.topic)?"A":"B",ids:di<0?[]:D[di].ids})});
+  tops.forEach(t=>{O.forEach((o,i)=>{if(o.topic!==t)return;const di=o.defs?D.findIndex(d=>d.term===o.defs):-1;DL.push({...o,k:"o"+i,ours:1,section:isA(o.topic)?"A":"B",ids:di<0?o.ids||[]:D[di].ids})});
     D.forEach((d,i)=>{if(d.topic===t&&!used.has(d.term))DL.push({...d,k:"y"+i,ours:0,q:(d.kind==="theorem"?"State ":"Define ")+d.term.replace(/^(\w)(?=[a-z])/,c=>c.toLowerCase())+"."})})});return DL}
 function drawDefs(){const L=$("#dfl"),A=defList(),tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id;
   if(!L.dataset.r){let h="",cur="";
@@ -663,7 +726,7 @@ const curTab=()=>TABS.find(t=>!$("#tab-"+t).hidden)||"study";
 function drawShort(){const S=window.SHORT,B=$("#shb");if(!S||B.dataset.r)return;const D=window.DEFS||[];
   const col=t=>isA(t)?"var(--safe)":"var(--bonus)";
   jumpBar($("#shj"),"sh",S.groups.filter(g=>!g.other).flatMap(g=>g.topics));
-  B.innerHTML=S.groups.filter(g=>!g.other).map(g=>`<div class="shg"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="sh-${t}" style="--c:${col(t)}">${esc(S.names[t])}</h3><div class="shl">`+(S.defs[t]||[]).filter(d=>!d.core||defList().some(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))).map(d=>{const A=defList(),it=A.find(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))||A.find(x=>!x.ours&&x.term===d.t),i=D.findIndex(x=>x.term===d.t),n=i<0?0:D[i].ids.length;
+  B.innerHTML=S.groups.filter(g=>!g.other).map(g=>`<div class="shg"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="sh-${t}" style="--c:${col(t)}">${esc(S.names[t])}</h3><div class="shl">`+(S.defs[t]||[]).filter(d=>!d.core||defList().some(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))).map(d=>{const A=defList(),it=A.find(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))||A.find(x=>!x.ours&&x.term===d.t),i=D.findIndex(x=>x.term===d.t),n=i<0?((it||{}).ids||[]).length:D[i].ids.length;
     return `<div class="shc" style="--c:${col(t)}"><b>${esc(d.t)}</b><p>${(it&&it.slip?(A.find(x=>!x.ours&&x.term===it.defs)||{}).text:it&&it.text)||d.s}</p><div class="mt">${n>=3?`<span class="hot">Asked ${n} times</span>`:n?`<span>Asked ${n} time${n>1?"s":""}</span>`:'<span class="cr">Core</span>'}${it&&it.src?`<span>${esc(srcTag(it))}: ${esc(it.src)}</span>`:""}${it?`<button data-dk="${it.k}">Full note →</button>`:""}</div></div>`}).join("")+`</div>`).join("")).join("");
   try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
   B.onclick=e=>{const b=e.target.closest("[data-dk]");if(!b)return;showTab("defs");dfS="all";dfK="";$("#dfq").value="";
@@ -679,20 +742,21 @@ function showTab(t){t=TABS.includes(t)?t:"study";const v0=(history.state||{}).vi
   TABS.forEach(k=>$("#tab-"+k).hidden=k!==t);if(t==="defs")drawDefs();if(t==="short")drawShort();if(t==="formulas")drawFx();
   store.set("e2209-tab",t);if(!NAV.pop&&(v0===undefined||v0===t))history.replaceState({...(history.state||{}),view:t},"",navUrl(t))}
 // Browser Back/Forward: every jump (tab, topic popup, search result) is a history step.
-const NAV={pop:false,closing:false,topic:null};
+const NAV={pop:false,closing:false,topic:null,extra:null};
 const navUrl=v=>HASH[v]||location.pathname+location.search;
-function navNow(){const d=$("#dlg");if(d.open&&NAV.topic)return{view:"topic",topic:NAV.topic};
+function navNow(){const d=$("#dlg");if(d.open&&NAV.topic)return{view:"topic",topic:NAV.topic};if(d.open&&NAV.extra)return{view:"extra",sec:NAV.extra};
   if(!$("#sres").hidden&&$("#sq").value.trim())return{view:"search",q:$("#sq").value,sS,sT};return{view:curTab()}}
 function navSnap(extra){const d=$("#dlg");history.replaceState({...(history.state||{}),...navNow(),...(extra||{}),y:scrollY,dy:d.open?d.scrollTop:0,dby:d.open?$("#dlg-body").scrollTop:0},"",location.href)}
-function navPush(st){if(NAV.pop)return;if(NAV.snapped)NAV.snapped=false;else navSnap();history.pushState(st,"",navUrl(st.view==="topic"||st.view==="search"?"study":st.view))}
+function navPush(st){if(NAV.pop)return;if(NAV.snapped)NAV.snapped=false;else navSnap();history.pushState(st,"",navUrl(st.view==="topic"||st.view==="extra"||st.view==="search"?"study":st.view))}
 addEventListener("popstate",e=>{const st=e.state||{view:"study"};NAV.pop=true;
   try{showTab(TABS.includes(st.view)?st.view:"study");const d=$("#dlg");
     if(st.view==="topic"){if(!d.open||NAV.topic!==st.topic)openTopic(st.topic);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
+    else if(st.view==="extra"){if(!d.open||NAV.extra!==st.sec)openExtra(st.sec);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
     else if(d.open){NAV.closing=true;d.close()}
     if(st.view==="search"){$("#sq").value=st.q||"";sS=st.sS||"all";sT=st.sT||"";
       document.querySelectorAll("[data-ss]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ss===sS));document.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.st===sT));runSearch()}
     else $("#sres").hidden=true;
-    if(st.view!=="topic")requestAnimationFrame(()=>scrollTo(0,st.y||0));
+    if(st.view!=="topic"&&st.view!=="extra")requestAnimationFrame(()=>scrollTo(0,st.y||0));
   }finally{NAV.pop=false}});
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 addEventListener("hashchange",()=>{const t=hashTab();if(t)showTab(t)});
@@ -706,6 +770,7 @@ function buildIndex(){const I=[],tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id
     a:`${q.year} Q${q.q} ${q.q} ${q.id} `+strip(q.text||q.q),b:strip(q.sol)+" "+(n?strip(n.slides.replace(/alt="([^"]*)"/g," $1 "))+" "+strip(n.work)+" "+strip(n.write):""),topic:q.topic})});
   Object.entries(window.VIDEOS||{}).forEach(([tid,vs])=>vs.forEach(v=>I.push({ty:"v",sec:tSec(tid),title:v.title,sub:`${tn(tid)} · ${esc(v.ch||"Video")}`,a:v.title+" "+(v.ch||""),b:(v.segments||[]).map(s=>s.covers).join(" ")+" "+(v.method||""),topic:tid,vt:v.title})));
   defList().forEach(d=>I.push({ty:d.kind==="theorem"?"theorem":"definition",sec:d.section,title:d.term,sub:`${srcTag(d)} · asked ${d.ids.length}x`,a:d.term,b:strip(d.text),dk:d.k}));
+  X1.forEach(r=>I.push({ty:"x",sec:r.s,title:r.w,sub:`${X1S[r.s]} slide ${x1Pg(r)}`,a:r.w+" "+x1Pg(r),b:strip(r.note),xk:x1K(r)}));
   const AL=[[/\bemf\b/g," emf e.m.f electromotive"],[/\bim\b/g," im induction motor"],[/\boc\b/g," oc open circuit"],[/\bsc\b/g," sc short circuit"],[/\brtd\b/g," rtd resistance temperature detector"],[/\blvdt\b/g," lvdt linear variable differential transformer"],[/\bcro\b/g," cro oscilloscope"],[/\bgf\b/g," gf gauge factor"]],ex=t=>AL.reduce((t,[r,w])=>t.replace(r,w),t.toLowerCase());
   I.forEach(x=>{x.al=ex(x.a);x.bl=ex(x.b);x.tl=x.title.toLowerCase()});return I}
 function qid(q){const m=q.match(/(?:(20\d\d)\s*)?q?\s*(\d)\s*\(?([a-d])\)?/i);return m?{y:m[1],k:(m[2]+m[3]).toLowerCase()}:null}
@@ -714,13 +779,13 @@ function score(x,q,ws,qi){let s=0;
   let hit=0;for(const w of ws){if(x.tl.includes(w)){s+=15;hit++}else if(x.al.includes(w)){s+=8;hit++}else if(x.bl.includes(w)){s+=3;hit++}}
   if(qi&&x.ty==="q"){const k=x.id.slice(5);if(k===qi.k&&(!qi.y||x.id.startsWith(qi.y)))s+=300}
   if(!hit&&s<50)return 0;if(s<50&&hit<Math.ceil(ws.length*.6))return 0;if(hit<ws.length)s*=hit/ws.length*.5;
-  if(x.ty==="q")s+=(+x.id.slice(0,4)-2015)*.3;return s*({definition:1.15,theorem:1.15,t:1.1,v:.95}[x.ty]||1)}
+  if(x.ty==="q")s+=(+x.id.slice(0,4)-2015)*.3;return s*({definition:1.15,theorem:1.15,t:1.1,v:.95,x:.9}[x.ty]||1)}
 function snip(x,q,ws){const txt=x.bl.includes(q)||ws.some(w=>!x.al.includes(w)&&x.bl.includes(w))?x.b:x.a;const l=txt.toLowerCase();
   let i=l.indexOf(q);if(i<0)i=Math.min(...ws.map(w=>{const j=l.indexOf(w);return j<0?1e9:j}));if(i>=1e9)i=0;
   const t=(i>50?"…":"")+txt.slice(Math.max(0,i-50),i+110)+(txt.length>i+110?"…":"");const W=ws.filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
   if(!W.length)return esc(t);return t.split(new RegExp("("+W.join("|")+")","ig")).map((x,k)=>k%2?`<mark>${esc(x)}</mark>`:esc(x)).join("")}
-const SIC={"t": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/></svg>", "q": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6M9 13h8M9 17h6\"/></svg>", "v": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\" fill=\"currentColor\"/></svg>", "definition": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z\"/></svg>", "theorem": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 4H6l6 8-6 8h12\"/></svg>"};
-const TYL={t:"Topic",q:"Question",v:"Video",definition:"Definition",theorem:"Theorem"},TYC={t:"var(--ink)",q:"var(--safe)",v:"var(--bonus)",definition:"var(--pass)",theorem:"var(--pass)"},TYG={t:"Open topic",q:"Go to question",v:"Go to video",definition:"Go to definition",theorem:"Go to theorem"};
+const SIC={"x":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"12\" rx=\"2\" stroke-dasharray=\"3 3\"/><path d=\"M9 21h6\"/></svg>","t": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/></svg>", "q": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6M9 13h8M9 17h6\"/></svg>", "v": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\" fill=\"currentColor\"/></svg>", "definition": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z\"/></svg>", "theorem": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 4H6l6 8-6 8h12\"/></svg>"};
+const TYL={x:"Extra slide",t:"Topic",q:"Question",v:"Video",definition:"Definition",theorem:"Theorem"},TYC={x:"var(--muted)",t:"var(--ink)",q:"var(--safe)",v:"var(--bonus)",definition:"var(--pass)",theorem:"var(--pass)"},TYG={x:"Open slide",t:"Open topic",q:"Go to question",v:"Go to video",definition:"Go to definition",theorem:"Go to theorem"};
 let SR=[];const STOP=new Set("a an the of and or in on at for to is are be by with over from what how find show prove define state write explain".split(" "));
 function runSearch(){const raw=$("#sq").value.trim(),q=raw.toLowerCase(),box=$("#sres");
   if(!q){SR=[];$("#sn").textContent="Try one of these:";$("#sl").innerHTML=`<div class="ex">${["2025 1a","voltage build-up","back emf","strain gauge","loading effect","Q-meter"].map(e=>`<button data-ex="${e}">${e}</button>`).join("")}</div>`;box.hidden=false;return}
@@ -734,6 +799,7 @@ function bump(el){if(!el)return;let d=el.closest("details");while(d){d.open=true
   setTimeout(()=>el.classList.add("bump"),350);[800,1600].forEach(t=>setTimeout(()=>el.scrollIntoView({block:"center"}),t));setTimeout(()=>el.classList.remove("bump"),4300)}
 function goResult(r){navSnap({view:"search",q:$("#sq").value,sS,sT});NAV.snapped=true;setTimeout(()=>NAV.snapped=false,0);$("#sq").blur();const x=r.x,q=$("#sq").value.trim().toLowerCase(),ws=q.split(/[\s,]+/).filter(Boolean);$("#sres").hidden=true;
   if(x.ty==="t"){x.go();return}
+  if(x.ty==="x"){openExtra(x.sec);bump($(`#dlg-body [data-x1="${x.xk}"]`));return}
   if(x.ty==="definition"||x.ty==="theorem"){showTab("defs");dfS="all";dfK="";$("#dfq").value="";
     document.querySelectorAll("[data-ds]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ds==="all"));document.querySelectorAll("[data-dk]").forEach(b=>b.setAttribute("aria-pressed","false"));drawDefs();
     bump(document.querySelector(`#dfl .def[data-k="${x.dk}"]`));return}
@@ -755,7 +821,7 @@ document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{sT=sT===b.datas
 document.addEventListener("click",e=>{if(!e.target.closest("#srch"))$("#sres").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg").open)$("#sres").hidden=true});
 $("#dlg-close").onclick=()=>$("#dlg").close();
-$("#dlg").addEventListener("close",()=>{if(NAV.closing){NAV.closing=false;return}if(!NAV.pop&&(history.state||{}).view==="topic")history.back()});
+$("#dlg").addEventListener("close",()=>{if(NAV.closing){NAV.closing=false;return}if(!NAV.pop&&["topic","extra"].includes((history.state||{}).view))history.back()});
 $("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()});
 drawAll();
 NAV.pop=true;showTab(hashTab()||store.get("e2209-tab"));NAV.pop=false;
