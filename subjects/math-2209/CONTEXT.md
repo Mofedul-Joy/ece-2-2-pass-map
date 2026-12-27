@@ -88,4 +88,7 @@ Short plain English. No em dashes, no exclamation marks. Each answer shows a pic
 - Study hours per topic are estimates.
 - Short definitions of T7 and C4 use textbook wording. The notes have none.
 - These old parts are in the papers but not in `old.js`: 2015 4(b), 8(a), 8(b). 2016 8(a), 8(b), 8(d). 2017 5(a), 8(a), 8(b), 8(c). 2018 7(d), 8(a), 8(c). 2019 7(c), 8(a), 8(b), 8(c). 2020 6(a). 2021 4(b), 7(c), 8(c). 2022 6(c), 7(b). Many are binomial, Poisson and normal, so T6 is asked more than its count shows.
-- No checked video: 2024 5(a), 2023 1(a), and the lines without a video in `VGAPS`.
+- Clips: 208 of 242 questions have one. 2025: 28 of 28, 2024: 27 of 27, 2023: 24 of 25. 2023 1(a) and 33 older parts have none. See also the lines without a video in `VGAPS`.
+- A clip that teaches only a part says "Not shown: ..." at the end of its `covers`. Keep this rule for new clips.
+- A group card shows the clips of the first id in the group that has clips. If a clip fits only one year, start its `covers` with "Only for 2025 4(b)".
+- `o1.js` has 57 rows: 20 of Alhaz Sir and 25 of Munni Miss in the circles, 12 beside a past question in the topic.
