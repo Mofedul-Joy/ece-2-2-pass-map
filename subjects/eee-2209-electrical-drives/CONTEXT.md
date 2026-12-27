@@ -48,7 +48,10 @@ Use the exact words of the notes for definitions. If a note has an error, keep i
 - `notes.js`: `NOTES[id]={src,slides,write}` = source line, slide pictures, how to write it in the exam.
 - `groups.js`: `GROUPS` = same question in many years: `{topic,ids,answer,gap,also?}`. `answer` = the id whose solution is shown. `also` = extra answers with their own button.
 - `videos.js`: `VIDEOS[topic]`, `VGAPS[topic]` (what the top 3 teachers miss), `VONE[topic]` (what the one-shot covers).
-- `defs.js`, `ours.js`: long definitions. `short.js`: topic groups, short definitions, formulas. `viz.js`: memory pictures. `full.js`: crop name to full page.
+- Also in `videos.js`: `QVIDS[id]` = clips for the "Watch video" button of a question: `[{id,title,ch,teacher,lang,segments:[{start,end,covers}]}]`. `QSEC[id][heading]` = one clip that fits one answer section. The key is the h4 text, small letters, only a to z and 0 to 9. A group card joins the clips of its 2023 to 2025 parts. Times must already be in `VIDEOS`.
+- `extra.js`: `X1` = slide pages no past question asks, shown in the two dotted "Extra slides" circles (A = Robin Sir, B = Sajjad Sir): `{s,f deck,p [from,to],t topic,w,img[],note}`. `X1MISS` = pages we do not have. Ticks are saved in `e2209-x1` by `deck-firstpage`. The class note layer `O1` keeps its own key `e2209-o1`. Never change the order of `O1`, its ticks are saved by position.
+- `dksrc.js`: `DKSRC` = crops whose original page is dark. It decides in which theme "See actual colours" shows. Add a crop of a dark note here.
+- `defs.js`, `ours.js`: long definitions. An `ours.js` row can have its own `ids` when `defs` is empty. `short.js`: topic groups, short definitions, formulas. `viz.js`: memory pictures. `full.js`: crop name to full page.
 - `q/<id>.png` = question crop. `s/<name>.png` = light crop, `s/dark/<name>.png` = dark copy, `s/full/*.jpg` = full page.
 - LaTeX inside JS strings needs doubled backslashes or `String.raw`.
 
@@ -66,6 +69,9 @@ Short plain English. No em or en dashes, no exclamation marks. Names: Yaad Bhai,
 
 ## Known gaps
 - RTD numerical (2025 6c, 2023 6d): the answer is 34.8 ohm and 1.99 m. The slide picture still shows 35.65 ohm, because it uses the 0 C alpha from a 20 C start. A note in the answer says so.
-- No video for: chopper and bio amplifier, input-output configuration, the 98% back emf numerical.
+- No video for the 98% back emf numerical (2024 2d, 2023 2c). Every other 2025, 2024 and 2023 part has a clip.
+- The clips for chopper amplifier, bio amplifier and input-output configuration (2025 7b, 7c, 5a) are from small channels, not from the 3 main teachers.
+- The clean slide decks are not available. The pictures in the Extra circles come from Yaad Bhai's marked copy. Missing pages are listed in `X1MISS`.
+- R1 p25 (vi): the slide prints 350.5 A, but its data give 342 A. R5 p30 writes R2 where X2 is right. Both are said in the notes of `extra.js`.
 - Many 2015 to 2022 questions have no written answer of their own. 2021 7(b) is only partly covered.
 - The 2025 answers have no memory pictures of their own.
