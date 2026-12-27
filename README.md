@@ -6,7 +6,9 @@ Free exam preparation for KUET ECE, 2nd year 2nd term. Five subjects in one plac
 
 ## Video walkthrough
 
-Coming soon. <!-- Put the video link here. -->
+[![Watch the 11 minute walkthrough](docs/video-preview.jpg)](https://drive.google.com/file/d/1Igt0j-6hxCTejZhmRXcPQxCr-d4T8AqS/view)
+
+Tap the picture to play the video (11 min, Google Drive, no login).
 
 ## Subjects
 
