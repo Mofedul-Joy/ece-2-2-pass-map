@@ -145,6 +145,8 @@ figure.sl.orig[data-o="lt"] img.dk{display:none!important}figure.sl.orig[data-o=
 .fr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--pass));border-radius:12px;padding:8px 14px}
 .fr .fn{font-weight:700}.fr .ff{overflow-x:auto;overflow-y:hidden}.fr .ff .katex-display{margin:4px 0;text-align:left}.fr .ff .katex-display>.katex{text-align:left}
 .fr.ot{background:var(--warn-soft)}
+.cxt{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}.cxt table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}.cxt th,.cxt td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.cxt td:not(:last-child){white-space:nowrap}.cxt td:last-child{color:var(--muted);font-size:13.5px}.cxt thead th{background:var(--bg);font-size:13px}.cxt .g th{color:var(--c);background:var(--bg)}.cxt tbody tr:last-child>*{border-bottom:0}
+@media (max-width:620px){.cxt table{min-width:0;display:block}.cxt thead{display:none}.cxt tbody{display:block}.cxt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}.cxt tbody th,.cxt tbody td{border:0;padding:0}.cxt tbody th,.cxt td:last-child{grid-column:1/-1}.cxt td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}.cxt tr.g{background:var(--bg)}.cxt tbody tr:last-child{border-bottom:0}}
 .shg.ot{margin-top:44px;padding-top:18px;border-top:2px dashed var(--warn)}.shg.ot h2{color:var(--warn)}
 .jump{flex-direction:column;gap:10px}.jr{display:flex;flex-direction:column;gap:6px}.jr>div{display:flex;flex-wrap:wrap;gap:8px}
 .jr .fl{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.jr.nx .fl{color:var(--safe)}.jr .fl{color:var(--pass)}.jr.ot .fl{color:var(--warn)}
@@ -167,7 +169,7 @@ figure.sl.orig[data-o="lt"] img.dk{display:none!important}figure.sl.orig[data-o=
 .def .dt{margin:6px 0 8px}
 .def img.slide{display:block;width:100%;max-width:760px}
 .def .nb{font-family:var(--f-body);font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-.def.own .nb{background:var(--pass);color:var(--panel);border-color:var(--pass)}
+.def .nb.tb{background:var(--warn-soft);color:var(--ink);border-color:var(--warn)}.def.own .nb{background:var(--pass);color:var(--panel);border-color:var(--pass)}
 .def.own{border-left:4px solid var(--pass)}
 .def .dq{margin:6px 0 2px;font-size:15px}
 .dth{margin-top:26px}
@@ -300,11 +302,11 @@ details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);fo
   <h1>CSE 2209 Pass Map</h1>
   <p class="sub">Data Structures and Algorithms. Built from the 2025 paper first, then 2024, 2023, and 2019 to 2022. Answers use Laila Miss's and Subah Miss's slides first. If the slides do not have it (hashing, 2D arrays), you get a textbook answer with a label. Tap a circle: watch the listed part of the video, then solve the questions. Open a solution only when you are stuck. Ring 1 (green) = 2 full questions in Section A and 2 in Section B, every part, easy topics first.</p>
 
-  <nav class="tabs" style="display:none" data-note="shown again when defs.js, ours.js and short.js have content" role="tablist" aria-label="Pages">
+  <nav class="tabs" role="tablist" aria-label="Pages">
     <button role="tab" id="t-study" data-tab="study" aria-controls="tab-study" aria-selected="true"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span><b>Study</b><small>Map, questions, solutions, videos</small></span></button>
-    <button role="tab" id="t-defs" data-tab="defs" aria-controls="tab-defs" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></span><span><b>Definitions</b><small>Teachers' slides first, with screenshots</small></span></button>
-    <button role="tab" id="t-short" data-tab="short" aria-controls="tab-short" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg></span><span><b>Short Definitions</b><small>Your topics, words from the notes</small></span></button>
-    <button role="tab" id="t-formulas" data-tab="formulas" aria-controls="tab-formulas" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h-2a3 3 0 0 0-3 3v12a2 2 0 0 1-2 2H7M7 11h7M15 13l5 6M20 13l-5 6"/></svg></span><span><b>Formulas at a Glance</b><small>Every formula you need, short</small></span></button>
+    <button role="tab" id="t-defs" data-tab="defs" aria-controls="tab-defs" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></span><span><b>Definitions</b><small>Teachers' words, with their slides</small></span></button>
+    <button role="tab" id="t-short" data-tab="short" aria-controls="tab-short" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg></span><span><b>Short Definitions</b><small>One or two lines for each term</small></span></button>
+    <button role="tab" id="t-formulas" data-tab="formulas" aria-controls="tab-formulas" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h-2a3 3 0 0 0-3 3v12a2 2 0 0 1-2 2H7M7 11h7M15 13l5 6M20 13l-5 6"/></svg></span><span><b>Formulas at a Glance</b><small>Formulas, steps and time table</small></span></button>
   </nav>
   <div class="top" id="tab-study" role="tabpanel" aria-labelledby="t-study">
     <section class="start" id="start" aria-labelledby="start-h">
@@ -334,7 +336,7 @@ details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);fo
     <div class="mapbox">
       <div class="srch" id="srch">
         <p class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Search the whole map</p>
-        <p class="sx">Search anything in this roadmap: topics, past questions (like "2025 1a"), solutions and videos. Tap a result to jump straight to it.</p>
+        <p class="sx">Search anything in this roadmap: topics, past questions (like "2025 1a"), solutions, definitions and videos. Tap a result to jump straight to it.</p>
         <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Type a word or question number" aria-label="Search the whole map" aria-controls="sres" autocomplete="off"></div>
         <div class="sres" id="sres" hidden role="listbox" aria-label="Search results">
           <div class="fg"><span class="fl">Section</span><div class="ch">
@@ -374,7 +376,7 @@ details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);fo
     </div>
   </div>
   <section id="tab-defs" role="tabpanel" aria-labelledby="t-defs" hidden>
-    <p class="sub" style="margin:0 0 12px">Grouped by topic, Ring 1 topics first. Every card uses the exact words of Laila Miss's and Subah Miss's slides, with the screenshot.</p>
+    <p class="sub" style="margin:0 0 12px">Grouped by topic, in the study order. The cards use the words of Laila Miss's and Subah Miss's slides, with the slide below. Cards marked "Textbook" are not in your teachers' slides (hashing, 2D arrays, Huffman and a few more). Their words follow the textbook. "Section" means the usual section. In 2025 the topics crossed the sections, so do not skip a topic because of its section.</p>
     <div class="srch dsrch">
       <p class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Search the definitions</p>
       <p class="sx">Type a term, like "stack" or "complete binary tree". Use the filters below to show one section or one kind only.</p>
@@ -388,11 +390,11 @@ details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);fo
     <div class="dfl" id="dfl"></div>
   </section>
   <section id="tab-short" role="tabpanel" aria-labelledby="t-short" hidden>
-    <p class="sub" style="margin:0 0 12px">The definitions the question bank asks for your topics, in the exact words of the teachers' slides. "Asked 3 times" or more is green: learn those first. "Core" = not asked yet, but you need it. Tap "Full note" for the screenshot.</p>
+    <p class="sub" style="margin:0 0 12px">One or two lines for each term, for a quick revision. "Asked 3 times" or more is green: learn those first. "Core" = no question asks for this definition directly, but you need it. In the exam write the full words: tap "Full note" for them and the slide.</p>
     <div class="jump" id="shj"></div><div id="shb"></div>
   </section>
   <section id="tab-formulas" role="tabpanel" aria-labelledby="t-formulas" hidden>
-    <p class="sub" style="margin:0 0 12px">Every formula for your topics, with one line on what the letters mean. Read it once before the exam.</p>
+    <p class="sub" style="margin:0 0 12px">Formulas, pointer steps and conditions for your topics. The small line says what the letters mean and where it comes from (LA, LS, LQ, LT = Laila Miss; SL, SD, SS, SG, SGL = Subah Miss; p = slide). Arrays, heaps and trees in arrays count from 1. Stacks and queues count from 0. That is how the slides do it. The time table of all algorithms is at the end.</p>
     <div class="jump" id="fxj"></div><div id="fxb"></div>
   </section>
 </div>
@@ -741,16 +743,18 @@ let DL=null;const TORD=TOPICS.filter(t=>t.ring!=="opt").map(t=>t.id);
 function defList(){if(DL)return DL;const O=window.OURS||[],D=window.DEFS||[];const used=new Set(O.map(o=>o.defs).filter(Boolean));
   const tops=[...TORD];[...O,...D].forEach(x=>{if(!tops.includes(x.topic))tops.push(x.topic)});DL=[];
   tops.forEach(t=>{O.forEach((o,i)=>{if(o.topic!==t)return;const di=o.defs?D.findIndex(d=>d.term===o.defs):-1;DL.push({...o,k:"o"+i,ours:1,section:isA(o.topic)?"A":"B",ids:di<0?[]:D[di].ids})});
-    D.forEach((d,i)=>{if(d.topic===t&&!used.has(d.term))DL.push({...d,k:"y"+i,ours:0,q:(d.kind==="theorem"?"State ":"Define ")+d.term.replace(/^(\w)(?=[a-z])/,c=>c.toLowerCase())+"."})})});return DL}
+    D.forEach((d,i)=>{if(d.topic===t&&!used.has(d.term))DL.push({...d,k:"y"+i,ours:0,q:d.q||(d.kind==="theorem"?"State the ":"Define ")+d.term.replace(/^(\w)(?=[a-z])/,c=>c.toLowerCase())+"."})})});return DL}
+// who wrote the words: read from src ("Laila Miss, ..."), tb = textbook
+function defWho(d){if(d.tb)return"Textbook";const w=["Laila Miss","Subah Miss"].filter(n=>(d.src||"").includes(n));return w.length?w.join(" and "):"Slides"}
 function drawDefs(){const L=$("#dfl"),A=defList(),tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id;
   if(!L.dataset.r){let h="",cur="";
     A.forEach(d=>{if(d.topic!==cur){cur=d.topic;h+=`<h3 class="sht dth${TORD.includes(cur)?"":" ot"}" id="df-${esc(cur)}" data-t="${esc(cur)}" style="--c:${TORD.includes(cur)?isA(cur)?"var(--safe)":"var(--bonus)":"var(--warn)"}">${esc(tn(cur))}${(t=>t&&t.ring!=="pass"?` <span class="kd">${RINGS[t.ring].name}</span>`:"")(TOPICS.find(x=>x.id===cur))}${TORD.includes(cur)?"":' <span class="kd sk">Rare topic</span>'}</h3>`}
-      h+=`<article class="card def${d.ours?" own":""}" data-k="${d.k}"><h3>${esc(d.term)} <span class="kd">${d.kind==="theorem"?"Theorem / formula":"Definition"} · Section ${esc(d.section)}</span><span class="nb">Slides</span></h3>
-      ${d.ids.length?`<div class="ask">Asked in ${d.ids.length} ${d.ids.length>1?"papers":"paper"}: ${d.ids.map(id=>`<button data-top="${esc(d.topic)}" title="Open the topic">${esc(qLabel(id))}</button>`).join("")}</div>`:`<div class="ask">Not asked in the question bank yet</div>`}
-      <p class="dq"><b>Question:</b> ${esc(d.q||"")}</p><p class="dt"><b>Answer:</b> ${d.text||""}</p>${d.slip?`<p class="slipn">${d.slip}</p>`:""}${d.slides||""}${d.src?`<p class="src">From: ${esc(d.src)}</p>`:""}</article>`});
+      h+=`<article class="card def${d.ours?" own":""}" data-k="${d.k}"><h3>${esc(d.term)} <span class="kd">${d.kind==="theorem"?"Theorem / formula":"Definition"} · usually Section ${esc(d.section)}</span><span class="nb${d.tb?" tb":""}">${defWho(d)}</span></h3>
+      ${d.ids.length?`<div class="ask">Asked ${d.ids.length} ${d.ids.length>1?"times":"time"}: ${d.ids.map(id=>`<button data-goq="${esc(id)}" title="Open the question">${esc(qLabel(id))}</button>`).join("")}</div>`:`<div class="ask">No question asks for this definition directly</div>`}
+      <p class="dq"><b>Question:</b> ${esc(d.q||"")}</p>${d.tb?`<p class="slipn">Not in your teachers' slides. This is the textbook definition.</p>`:""}<p class="dt"><b>Answer:</b> ${d.text||""}</p>${d.slip?`<p class="slipn">${d.slip}</p>`:""}${d.slides||""}${d.src?`<p class="src">From: ${esc(d.src)}</p>`:""}</article>`});
     L.innerHTML=h||'<p class="nosol">No definitions on this page yet. Use the answers in each circle.</p>';jumpBar($("#dfj"),"df",[...new Set(A.map(d=>d.topic))]);L.querySelectorAll("img.slide").forEach(im=>im.loading="lazy");slides(L);
     try{renderMathInElement(L,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
-    L.onclick=e=>{const b=e.target.closest("[data-top]");if(b)openTopic(b.dataset.top)};L.dataset.r=1}
+    L.onclick=e=>{const b=e.target.closest("[data-goq]");if(b)goQ(b.dataset.goq)};L.dataset.r=1}
   const q=$("#dfq").value.trim().toLowerCase(),M={};let n=0;A.forEach(d=>M[d.k]=d);
   L.querySelectorAll(".def").forEach(a=>{const d=M[a.dataset.k];const ok=(dfS==="all"||d.section===dfS)&&(!dfK||d.kind===dfK)&&(!q||(d.term+" "+(d.text||"")).toLowerCase().includes(q));a.hidden=!ok;n+=ok});
   L.querySelectorAll(".dth").forEach(h=>{let e=h.nextElementSibling,v=false;while(e&&!e.classList.contains("dth")){if(!e.hidden)v=true;e=e.nextElementSibling}h.hidden=!v});
@@ -765,15 +769,15 @@ const curTab=()=>TABS.find(t=>!$("#tab-"+t).hidden)||"study";
 function drawShort(){const S=window.SHORT,B=$("#shb");if(!S){B.innerHTML='<p class="nosol">No short definitions on this page yet. Use the answers in each circle.</p>';return}if(B.dataset.r)return;const D=window.DEFS||[];
   const col=t=>isA(t)?"var(--safe)":"var(--bonus)";
   jumpBar($("#shj"),"sh",S.groups.filter(g=>!g.other).flatMap(g=>g.topics));
-  B.innerHTML=S.groups.filter(g=>!g.other).map(g=>`<div class="shg"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="sh-${t}" style="--c:${col(t)}">${esc(S.names[t])}</h3><div class="shl">`+(S.defs[t]||[]).filter(d=>!d.core||defList().some(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))).map(d=>{const A=defList(),it=A.find(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))||A.find(x=>!x.ours&&x.term===d.t),i=D.findIndex(x=>x.term===d.t),n=i<0?0:D[i].ids.length;
-    return `<div class="shc" style="--c:${col(t)}"><b>${esc(d.t)}</b><p>${(it&&it.slip?(A.find(x=>!x.ours&&x.term===it.defs)||{}).text:it&&it.text)||d.s}</p><div class="mt">${n>=3?`<span class="hot">Asked ${n} times</span>`:n?`<span>Asked ${n} time${n>1?"s":""}</span>`:'<span class="cr">Core</span>'}${it&&it.src?`<span>Slides: ${esc(it.src)}</span>`:""}${it?`<button data-dk="${it.k}">Full note →</button>`:""}</div></div>`}).join("")+`</div>`).join("")).join("");
+  B.innerHTML=S.groups.filter(g=>!g.other).map(g=>`<div class="shg"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="sh-${t}" style="--c:${col(t)}">${esc(S.names[t])}</h3><div class="shl">`+(S.defs[t]||[]).map(d=>{const A=defList(),it=A.find(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))||A.find(x=>!x.ours&&x.term===d.t),i=D.findIndex(x=>x.term===d.t),n=i<0?0:D[i].ids.length;
+    return `<div class="shc" style="--c:${col(t)}"><b>${esc(d.t)}</b><p>${d.s||(it&&it.text)||""}</p><div class="mt">${n>=3?`<span class="hot">Asked ${n} times</span>`:n?`<span>Asked ${n} time${n>1?"s":""}</span>`:'<span class="cr">Core</span>'}${it&&it.src?`<span>${it.tb?"Textbook, not in the slides":esc(it.src)}</span>`:""}${it?`<button data-dk="${it.k}">Full note →</button>`:""}</div></div>`}).join("")+`</div>`).join("")).join("");
   try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
   B.onclick=e=>{const b=e.target.closest("[data-dk]");if(!b)return;showTab("defs");dfS="all";dfK="";$("#dfq").value="";
     document.querySelectorAll("[data-ds]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ds==="all"));document.querySelectorAll("[data-dk]").forEach(x=>x.setAttribute("aria-pressed","false"));drawDefs();
     bump(document.querySelector(`#dfl .def[data-k="${b.dataset.dk}"]`))};B.dataset.r=1}
 function drawFx(){const S=window.SHORT,B=$("#fxb");if(!S){B.innerHTML='<p class="nosol">No formulas on this page yet. Use the answers in each circle.</p>';return}if(B.dataset.r)return;const col=t=>isA(t)?"var(--safe)":"var(--bonus)";
-  jumpBar($("#fxj"),"fx",S.groups.flatMap(g=>g.topics));
-  B.innerHTML=S.groups.map(g=>`<div class="shg${g.other?" ot":""}"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="fx-${t}" style="--c:${g.other?"var(--warn)":col(t)}">${esc(S.names[t])}</h3><div class="fxl">`+(S.formulas[t]||[]).map(f=>`<div class="fr${g.other?" ot":""}" style="--c:${g.other?"var(--warn)":col(t)}"><span class="fn">${f.n}</span><div class="ff">$$${f.f}$$</div><p class="fw">${f.w}</p></div>`).join("")+`</div>`).join("")).join("");
+  jumpBar($("#fxj"),"fx",S.groups.flatMap(g=>g.topics));if(S.table)$("#fxj").insertAdjacentHTML("beforeend",`<div class="jr"><span class="fl">All algorithms</span><div><button data-j="fx-time">Best, average and worst time</button></div></div>`);
+  B.innerHTML=S.groups.map(g=>`<div class="shg${g.other?" ot":""}"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="fx-${t}" style="--c:${g.other?"var(--warn)":col(t)}">${esc(S.names[t])}</h3><div class="fxl">`+(S.formulas[t]||[]).map(f=>`<div class="fr${g.other?" ot":""}" style="--c:${g.other?"var(--warn)":col(t)}"><span class="fn">${f.n}</span><div class="ff">$$${f.f}$$</div><p class="fw">${f.w}</p></div>`).join("")+`</div>`).join("")).join("")+(S.table?`<div class="shg" id="fx-time"><h2>Best, average and worst time</h2><span>n = number of elements or nodes, e = number of edges, h = height.</span></div><div class="cxt"><table><thead><tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Remark and source</th></tr></thead><tbody>${S.table.map(r=>r.g?`<tr class="g"><th colspan="5" style="--c:${col(r.t)}">${esc(r.g)}</th></tr>`:`<tr><th>${esc(r.a)}</th><td data-l="Best">${esc(r.b)}</td><td data-l="Average">${esc(r.v)}</td><td data-l="Worst">${esc(r.w)}</td><td>${esc(r.s)}</td></tr>`).join("")}</tbody></table></div>`:"");
   try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}B.dataset.r=1}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth"})});
 function showTab(t){t=TABS.includes(t)?t:"study";const v0=(history.state||{}).view;if(!NAV.pop&&v0!==undefined&&v0!==t)navPush({view:t});
@@ -808,7 +812,7 @@ function buildIndex(){const I=[],tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id
     a:`${q.year} Q${q.q} ${q.q} ${q.id} `+strip(q.text||q.q),b:strip(q.sol)+" "+(n?strip(n.slides.replace(/alt="([^"]*)"/g," $1 "))+" "+strip(n.work)+" "+strip(n.write):""),topic:q.topic})});
   SUG.forEach(x=>{const n=NOTE(x.id);I.push({ty:"q",sec:"B",id:x.id,title:x.label,sub:`${tn(x.topic)} · suggestion`,a:x.label+" "+x.id+" "+strip(x.text||""),b:strip(x.sol||"")+" "+(n?strip(n.slides||"")+" "+strip(n.write||""):""),topic:x.topic})});
   Object.entries(window.VIDEOS||{}).forEach(([tid,vs])=>vs.forEach(v=>I.push({ty:"v",sec:tSec(tid),title:v.title,sub:`${tn(tid)} · ${esc(v.ch||"Video")}`,a:v.title+" "+(v.ch||""),b:(v.segments||[]).map(s=>s.covers).join(" ")+" "+(v.method||""),topic:tid,vt:v.title})));
-  defList().forEach(d=>I.push({ty:d.kind==="theorem"?"theorem":"definition",sec:d.section,title:d.term,sub:`Slides · asked ${d.ids.length}x`,a:d.term,b:strip(d.text),dk:d.k}));
+  defList().forEach(d=>I.push({ty:d.kind==="theorem"?"theorem":"definition",sec:d.section,title:d.term,sub:`${defWho(d)} · ${d.ids.length?`asked ${d.ids.length}x`:"core"}`,a:d.term,b:strip(d.text),dk:d.k}));
   const AL=[[/\bbst\b/g," bst binary search tree"],[/\bavl\b/g," avl avl tree"],[/\bbfs\b/g," bfs breadth first search"],[/\bdfs\b/g," dfs depth first search"],[/\bdll\b/g," dll doubly linked list"],[/\bfifo\b/g," fifo queue"],[/\blifo\b/g," lifo stack"]],ex=t=>AL.reduce((t,[r,w])=>t.replace(r,w),t.toLowerCase());
   I.forEach(x=>{x.al=ex(x.a);x.bl=ex(x.b);x.tl=x.title.toLowerCase()});return I}
 function qid(q){const m=q.match(/(?:(20\d\d)\s*)?q?\s*(\d)\s*\(?([a-d])\)?/i);return m?{y:m[1],k:(m[2]+m[3]).toLowerCase()}:null}
@@ -826,7 +830,7 @@ const SIC={"t": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\
 const TYL={t:"Topic",q:"Question",v:"Video",definition:"Definition",theorem:"Theorem"},TYC={t:"var(--ink)",q:"var(--safe)",v:"var(--bonus)",definition:"var(--pass)",theorem:"var(--pass)"},TYG={t:"Open topic",q:"Go to question",v:"Go to video",definition:"Go to definition",theorem:"Go to theorem"};
 let SR=[];const STOP=new Set("a an the of and or in on at for to is are be by with over from what how find show prove define state write explain".split(" "));
 function runSearch(){const raw=$("#sq").value.trim(),q=raw.toLowerCase(),box=$("#sres");
-  if(!q){SR=[];$("#sn").textContent="Try one of these:";$("#sl").innerHTML=`<div class="ex">${["2025 1a","binary search","postfix","AVL tree","circular queue","merge sort"].map(e=>`<button data-ex="${e}">${e}</button>`).join("")}</div>`;box.hidden=false;return}
+  if(!q){SR=[];$("#sn").textContent="Try one of these:";$("#sl").innerHTML=`<div class="ex">${["2025 1a","binary search","postfix","AVL tree","load factor","complete graph"].map(e=>`<button data-ex="${e}">${e}</button>`).join("")}</div>`;box.hidden=false;return}
   SIX=SIX||buildIndex();const ws=q.split(/[\s,?]+/).filter(w=>w&&!STOP.has(w)),qi=qid(q);if(!ws.length)ws.push(q);
   SR=SIX.filter(x=>(sS==="all"||x.sec===sS)&&(!sT||x.ty===sT)).map(x=>({x,s:score(x,q,ws,qi)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,40);
   $("#sn").textContent=SR.length?`${SR.length===40?"Top 40":SR.length} matches, best first`:"No match. Try fewer words.";
