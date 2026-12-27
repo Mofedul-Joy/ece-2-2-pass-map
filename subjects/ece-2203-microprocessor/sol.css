@@ -1,0 +1,114 @@
+/* Worked-answer diagrams inside .sol (bit fields, additions, encodings, IEEE, timing).
+   Selectors start with div.sol so they beat the generic .sol rules in index.html. */
+
+/* friendlier code blocks */
+div.sol pre{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--safe);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:13px;line-height:1.6;color:var(--ink);overflow-x:auto}
+div.sol pre code{font-size:inherit}
+
+/* scroll wrapper, keeps phones from side-scrolling the page */
+div.sol .scroll{overflow-x:auto;max-width:100%;margin:8px 0;-webkit-overflow-scrolling:touch}
+div.sol .scroll > table{display:table;margin:0;max-width:none}
+div.sol .scroll > svg{display:block}
+
+/* result line */
+div.sol p.res{display:inline-block;font-family:var(--f-mono);font-weight:600;font-size:14px;background:var(--pass-soft);border:1px solid var(--pass);color:var(--ink);border-radius:8px;padding:3px 10px;margin:4px 0 8px}
+div.sol p.res + p.note{margin-top:0}
+
+/* group tints */
+div.sol .gf{background:var(--pass-soft)}
+div.sol .ga{background:var(--safe-soft)}
+div.sol .gb{background:var(--bonus-soft)}
+div.sol .gn{background:transparent}
+
+/* control words: one column per bit */
+div.sol table.bits{border-collapse:separate;border-spacing:3px;font-size:12px}
+div.sol table.bits th,div.sol table.bits td{border:0;border-radius:6px;padding:3px 5px;white-space:normal;text-align:center;vertical-align:middle}
+div.sol table.bits th{font-family:var(--f-mono);font-weight:500;color:var(--muted);min-width:34px}
+div.sol table.bits td.bit{font-family:var(--f-mono);font-size:20px;font-weight:700;line-height:1.2;padding:4px 6px}
+div.sol table.bits td.lab{font-size:11.5px;line-height:1.25;color:var(--ink);max-width:96px;min-width:34px;padding:4px}
+div.sol table.bits tr.grp td{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:2px 4px}
+div.sol table.bits tr.nm td{font-size:11px;font-family:var(--f-mono);padding:3px 4px;white-space:nowrap}
+div.sol table.bits.rows td.lab{text-align:left;max-width:150px;min-width:110px;background:transparent}
+div.sol table.bits td.res2{font-family:var(--f-mono);font-weight:600;white-space:nowrap;text-align:left;padding-left:8px}
+div.sol table.bits tr.mean td{font-size:12px;text-align:left;color:var(--muted);padding:0 4px 8px;white-space:normal}
+div.sol table.cw54 td.lab{min-width:44px}
+
+/* binary addition grid */
+div.sol table.add{border-collapse:collapse;font-family:var(--f-mono);font-size:16px;font-variant-numeric:tabular-nums}
+div.sol table.add th,div.sol table.add td{border:0;padding:1px 3px;text-align:center;white-space:nowrap}
+div.sol table.add th{font-weight:600;color:var(--muted);font-size:14px;text-align:right;padding-right:6px}
+div.sol table.add td.nib{padding-right:12px}
+div.sol table.add td.an{text-align:left;font-family:var(--f-body);font-size:12.5px;color:var(--muted);padding-left:12px}
+div.sol table.add tr.cy td,div.sol table.add tr.cy th{font-size:11px;color:var(--warn);font-weight:600;line-height:1}
+div.sol table.add tr.cy th{color:var(--muted);font-weight:500}
+div.sol table.add tr.sum td{border-top:2px solid var(--ink);font-weight:700;padding-top:3px}
+div.sol table.add tr.sum td.an{border-top:0;color:var(--ink);font-weight:600}
+div.sol table.add td.co{color:var(--warn);font-weight:700;padding-right:8px}
+
+/* flag chips */
+div.sol ul.chips{list-style:none;padding:0;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+div.sol ul.chips li{display:flex;flex-direction:column;gap:1px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--pass);border-radius:8px;padding:5px 10px;font-size:12.5px;line-height:1.3;max-width:100%}
+div.sol ul.chips li b{font-family:var(--f-mono);font-size:14px}
+div.sol ul.chips li span{color:var(--muted)}
+
+/* instruction encoding */
+div.sol table.enc{border-collapse:separate;border-spacing:0;font-size:12px}
+div.sol table.enc th,div.sol table.enc td{border:1px solid var(--line);border-width:1px 0 1px 1px;padding:3px 7px;text-align:center;white-space:nowrap}
+div.sol table.enc tr > :last-child{border-right-width:1px}
+div.sol table.enc th{font-weight:500;color:var(--muted);background:var(--bg);font-size:11px}
+div.sol table.enc td.bit{font-family:var(--f-mono);font-size:16px;font-weight:700;background:var(--safe-soft)}
+div.sol table.enc td.byte{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+div.sol table.enc td.byte b{color:var(--ink);margin-left:4px}
+div.sol table.enc .bs{border-left:3px solid var(--safe)}
+
+/* generic data grid (addresses, 2019-2b encodings) */
+div.sol table.grid{border-collapse:collapse;font-size:13px}
+div.sol table.grid th{background:var(--bg);font-weight:600;font-size:12px}
+div.sol table.grid td.m,div.sol table.grid td{font-family:var(--f-mono)}
+div.sol table.grid td.ins{font-family:var(--f-mono);text-align:left}
+div.sol table.grid td b{color:var(--ink)}
+
+/* IEEE 754 fields */
+div.sol table.ieee{border-collapse:separate;border-spacing:3px;font-family:var(--f-mono)}
+div.sol table.ieee th,div.sol table.ieee td{border:0;border-radius:6px;padding:3px 8px;white-space:nowrap}
+div.sol table.ieee th{font-family:var(--f-body);font-size:11px;font-weight:600;color:var(--muted)}
+div.sol table.ieee td{font-size:14px;font-weight:600}
+div.sol table.ieee .s{background:var(--warn-soft)}
+div.sol table.ieee .e{background:var(--safe-soft)}
+div.sol table.ieee .f{background:var(--bonus-soft)}
+div.sol table.nib{border-collapse:collapse;font-family:var(--f-mono)}
+div.sol table.nib td{border:0;border-left:1px solid var(--line);padding:2px 7px;font-size:12.5px;color:var(--muted)}
+div.sol table.nib td:first-child{border-left:0}
+div.sol table.nib tr.hx td{font-size:17px;font-weight:700;color:var(--ink)}
+
+/* fraction x 2 steps */
+div.sol ol.steps{list-style:none;counter-reset:st;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:4px}
+div.sol ol.steps li{counter-increment:st;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-family:var(--f-mono);font-size:12.5px}
+div.sol ol.steps li::before{content:counter(st);font-family:var(--f-body);font-size:10px;color:var(--muted);min-width:14px}
+div.sol ol.steps li span{flex:1;white-space:nowrap}
+div.sol ol.steps li b{font-size:16px;color:var(--pass)}
+div.sol ol.steps li.extra{border-style:dashed;flex-wrap:wrap}
+div.sol ol.steps li.extra b{color:var(--muted)}
+div.sol ol.steps li em{flex-basis:100%;font-family:var(--f-body);font-size:11px;color:var(--muted);font-style:normal}
+div.sol ol.steps li.more{justify-content:center}
+div.sol ol.steps li.more::before{content:none}
+
+/* timing diagrams */
+div.sol p.wcap{margin:12px 0 0}
+div.sol svg.wave{background:var(--bg);border:1px solid var(--line);border-radius:10px;max-width:none}
+div.sol svg.wave path{fill:none;stroke-linejoin:round}
+div.sol svg.wave .sig{stroke:var(--safe);stroke-width:2}
+div.sol svg.wave .clk{stroke:var(--muted);stroke-width:1.3}
+div.sol svg.wave .mk{stroke:var(--warn);stroke-width:1.2;stroke-dasharray:3 3}
+div.sol svg.wave .span{stroke:var(--ink);stroke-width:1}
+div.sol svg.wave text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+div.sol svg.wave text.nm{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+div.sol svg.wave text.ct{font-family:var(--f-mono);font-size:13px;font-weight:600}
+div.sol svg.wave text.ct.hot{fill:var(--warn)}
+div.sol svg.wave text.sp{font-size:11px}
+div.sol svg.wave text.mt{font-size:10.5px;fill:var(--warn);font-weight:600}
+
+/* two side-by-side cards (memory chips) */
+div.sol .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:8px 0}
+div.sol .cards > div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+div.sol .cards h5{margin:0 0 4px;font-size:13.5px;font-family:var(--f-body)}

@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECE 2-2 Pass Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27none%27 stroke=%27%232f9e5b%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%232f9e5b%27/%3E%3C/svg%3E">
+<meta name="description" content="Free exam preparation for KUET ECE 2nd year 2nd term. Five subjects, past questions, answers and videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f4; --panel:#ffffff; --ink:#1c2420; --muted:#5d6862; --line:#d9ded8;
+  --pass:#2f9e5b; --pass-soft:#e2f3e8;
+  --safe:#2f6fd6; --safe-soft:#e3ecfb;
+  --bonus:#8a5cd0; --bonus-soft:#efe8fa;
+  --opt:#8a938d; --opt-soft:#eceeec;
+  --warn:#a35a00; --warn-soft:#fff2df;
+  --f-head:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#121614; --panel:#1b201d; --ink:#e7ece8; --muted:#9aa59f; --line:#2f3732;
+  --pass:#4cc27c; --pass-soft:#173a26; --safe:#6b9cf0; --safe-soft:#18284a;
+  --bonus:#b08ce8; --bonus-soft:#2c2140; --opt:#8d978f; --opt-soft:#262b28;
+  --warn:#f0a750; --warn-soft:#3a2a12; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
+main{max-width:900px;margin:0 auto;padding:36px max(18px,env(safe-area-inset-right,0px)) 72px max(18px,env(safe-area-inset-left,0px))}
+h1{font:700 clamp(32px,6vw,48px)/1.08 var(--f-head);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:700 25px/1.2 var(--f-head);margin:48px 0 10px}
+p{max-width:66ch;margin:0 0 12px}.lead{font-size:18px;color:var(--muted)}
+.subs{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.subs a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:18px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.subs a:hover{background:var(--panel)}a:focus-visible{outline:2px solid var(--safe);outline-offset:2px}
+.subs b{font:700 21px/1.25 var(--f-head)}.subs p{margin:2px 0 0;color:var(--muted)}
+.split{display:flex;gap:18px;align-items:start}.split span{display:block;font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:4px;margin-top:5px}.dots i{width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:2px solid var(--pass)}.dots i.on{background:var(--pass)}
+ol{padding-left:22px;max-width:66ch}li{margin:0 0 8px}main p a,li a{color:var(--safe)}
+.by{display:flex;align-items:center;gap:12px;margin-top:52px;color:var(--muted)}.by img{width:46px;height:46px;border-radius:50%}
+@media(max-width:620px){.subs a{grid-template-columns:1fr}.split{margin-top:8px}}
+</style><link rel="stylesheet" href="shared/shell.css"></head><body><script src="shared/subjects.js"></script><script src="shared/shell.js"></script>
+<main>
+<h1>Pass first. Then score.</h1>
+<p class="lead">Free exam preparation for KUET ECE, 2nd year 2nd term. Pick a subject and start from the green circle.</p>
+<ul class="subs" id="subs"></ul>
+<p style="margin-top:12px;color:var(--muted);font-size:14px">Filled dots show how many full questions the green circle prepares in each section. You answer 3 of 4 in each section.</p>
+<h2 id="how">How to use it</h2>
+<ol>
+<li>Open a subject. The green circle in the middle is what you need to pass.</li>
+<li>Follow the study order. It puts less effort and more marks first.</li>
+<li>Tap a topic. Watch the marked part of the video, then try the question.</li>
+<li>Open the answer only when you are stuck. Tick the topic when you finish.</li>
+<li>Green done? Move to the next circle for better marks.</li>
+</ol>
+<p>Your progress stays in this browser. There is no login.</p>
+<h2>2025 question papers</h2>
+<p>The real term final papers of batch 2k23, for all five subjects. <a href="papers/2025/ece-2k23-term-final-2025.pdf">Open the PDF</a>.</p>
+<h2>Make it your own</h2>
+<p>The whole project is open source. Copy it, open it with your AI agent, and change it for your exam. <a href="https://github.com/Mofedul-Joy/ece-2-2-pass-map">See the code on GitHub</a>.</p>
+<div class="by"><img src="subjects/math-2209/me.jpg" alt=""><div>Prepared by <b style="color:var(--ink)">Md. Mofedul Alam Joy</b><br>Thanks to Yaad Bhai, Tahera and our teachers for their notes.</div></div>
+</main>
+<script>
+const dots=n=>`<div class="dots" role="img" aria-label="${n} of 4 questions">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':""}></i>`).join("")}</div>`,f=location.protocol==="file:"?"index.html":"";
+subs.innerHTML=SUBJECTS.map(s=>`<li><a href="subjects/${s.dir}/${f}"><div><b>${s.name}</b><p>${s.plan}</p><p>${s.how}</p></div><div class="split"><div><span>Section A</span>${dots(s.a)}</div><div><span>Section B</span>${dots(s.b)}</div></div></a></li>`).join("");
+</script></body></html>

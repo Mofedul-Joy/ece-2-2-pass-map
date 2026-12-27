@@ -1,0 +1,671 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Math 2209 Pass Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+/* Layout: radial target map (rings = priority) on top, study-order list below, topic sheet opens as a dialog. */
+:root{
+  --bg:#f6f7f4; --panel:#ffffff; --ink:#1c2420; --muted:#5d6862; --line:#d9ded8;
+  --pass:#2f9e5b; --pass-soft:#e2f3e8;
+  --safe:#2f6fd6; --safe-soft:#e3ecfb;
+  --bonus:#8a5cd0; --bonus-soft:#efe8fa;
+  --opt:#8a938d; --opt-soft:#eceeec;
+  --warn:#a35a00; --warn-soft:#fff2df;
+  --f-head:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121614; --panel:#1b201d; --ink:#e7ece8; --muted:#9aa59f; --line:#2f3732;
+  --pass:#4cc27c; --pass-soft:#173a26; --safe:#6b9cf0; --safe-soft:#18284a;
+  --bonus:#b08ce8; --bonus-soft:#2c2140; --opt:#8d978f; --opt-soft:#262b28;
+  --warn:#f0a750; --warn-soft:#3a2a12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --panel:#1b201d; --ink:#e7ece8; --muted:#9aa59f; --line:#2f3732;
+  --pass:#4cc27c; --pass-soft:#173a26; --safe:#6b9cf0; --safe-soft:#18284a;
+  --bonus:#b08ce8; --bonus-soft:#2c2140; --opt:#8d978f; --opt-soft:#262b28;
+  --warn:#f0a750; --warn-soft:#3a2a12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+h2{font-size:22px}
+.sub{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+@media (max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative}
+svg.map{width:100%;height:auto;display:block}
+.map text{font-family:var(--f-body);fill:var(--ink)}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle.n,.node:hover circle.n{stroke:var(--ink);stroke-width:3}
+.grp .qv{font-size:13px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+.grp > img,.grp .more-v img{display:block;max-width:100%}
+.gap{font-size:13px;margin:8px 0 0}
+.bar.mk{height:12px;overflow:visible}
+.bar.mk i{border-radius:6px}
+.bar.mk u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--pass)}
+.bar.mk u.g{background:var(--safe)}
+.tg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.tg input{width:4em;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.tg{color:var(--muted)}
+.pre{display:block;font-size:12px;color:var(--muted)}
+.by{display:flex;align-items:center;gap:10px;margin:0 0 10px}.by img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}.by small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.by b{font:600 14px/1.2 var(--f-body);color:var(--ink)}.by span{font:500 12px var(--f-mono);color:var(--muted)}
+.sol ul,.sol ol{padding-left:20px;margin:6px 0}
+.sol table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto;max-width:100%}
+.sol th,.sol td{border:1px solid var(--line);padding:3px 8px;text-align:center;white-space:nowrap}
+figure.sl{margin:8px 0}
+figure.sl img.slide{margin:0}
+figure.sl img.dk{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.sl:not(.orig) img.lt{display:none}:root:not([data-theme="light"]) figure.sl:not(.orig) img.dk{display:block}:root:not([data-theme="light"]) figure.sl .ob{display:inline}}
+:root[data-theme="dark"] figure.sl:not(.orig) img.lt{display:none}:root[data-theme="dark"] figure.sl:not(.orig) img.dk{display:block}:root[data-theme="dark"] figure.sl .ob{display:inline}
+figure.sl figcaption{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:4px}
+figure.sl figcaption a,figure.sl .ob{color:var(--safe);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+figure.sl .ob{display:none !important}
+[hidden]{display:none !important}
+.srch{position:relative;margin:4px 4px 10px;padding:14px 14px 14px;border:1px solid color-mix(in srgb,var(--pass) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--pass-soft),color-mix(in srgb,var(--safe-soft) 70%,transparent))}
+.srch .sh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-family:var(--f-head);font-size:18px;font-weight:700;color:var(--ink)}
+.srch .sh svg{color:var(--pass);width:22px;height:22px}
+.srch .sx{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.sbox{position:relative}
+.sbox>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--pass);pointer-events:none}
+.srch input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:var(--ink);background:var(--panel);border:2px solid var(--pass);border-radius:12px;padding:13px 14px 13px 46px;box-shadow:0 2px 10px color-mix(in srgb,var(--pass) 18%,transparent)}
+.srch input::placeholder{color:var(--muted)}
+.srch input:focus{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--pass) 30%,transparent)}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgb(0 0 0/.32);max-height:min(72vh,680px);overflow:auto;padding:12px}
+.fg{margin:0 0 10px}
+.fg .fl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.fg .ch{display:flex;flex-wrap:wrap;gap:8px}
+.fg button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.fg button svg{width:18px;height:18px;flex:none}
+.fg button:hover{border-color:var(--muted)}
+.fg button[aria-pressed="true"]{color:var(--c,var(--pass));border-color:var(--c,var(--pass));background:color-mix(in srgb,var(--c,var(--pass)) 16%,var(--panel))}
+.fg button[aria-pressed="true"]::after{content:"✓";font-size:13px}
+.dsrch{margin:0 0 12px}
+#dfn{font-weight:600;margin:0 0 10px}
+.fhint{font-size:13px;color:var(--muted);margin:-2px 0 10px}
+.sres hr{border:0;border-top:1px solid var(--line);margin:4px 0 8px}
+.sr{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:10px;padding:10px;cursor:pointer}
+.sr:hover,.sr:focus-visible,.sr.on{background:var(--pass-soft);outline:none}
+.sr .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.sr .ic svg{width:19px;height:19px}
+.sr .bd{min-width:0;flex:1}
+.sr b{font-weight:600}
+.sr .ty{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;color:var(--c);border:1px solid var(--c)}
+.sr .go{flex:none;align-self:center;font-size:12.5px;font-weight:600;color:var(--c);white-space:nowrap}
+.sr small{display:block;color:var(--muted);font-size:13px;margin-top:3px;overflow:hidden;text-overflow:ellipsis}
+.sr mark{background:color-mix(in srgb,var(--pass) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sres .gs{margin:2px 4px 6px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.ex button{font:inherit;font-size:14px;color:var(--safe);background:var(--safe-soft);border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:520px){.sres:not([hidden]){display:flex;flex-direction:column}.sres .fg,.sres .fhint{order:2}.sres hr{order:1}.sr .go{display:none}.fg button{font-size:14px;padding:7px 12px}}
+@keyframes bump{0%{transform:scale(1)}18%{transform:scale(1.035)}36%{transform:scale(.99)}54%{transform:scale(1.015)}100%{transform:scale(1)}}
+@keyframes glow{0%,70%{box-shadow:0 0 0 3px var(--pass),0 0 24px color-mix(in srgb,var(--pass) 45%,transparent);background:color-mix(in srgb,var(--pass) 10%,transparent)}100%{box-shadow:0 0 0 0 transparent;background:transparent}}
+.bump{animation:bump .9s ease-out,glow 3.8s ease-out;border-radius:10px}
+@media (prefers-reduced-motion:reduce){.bump{animation:glow 3.8s ease-out}}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0}
+@media (max-width:1000px){.tabs{grid-template-columns:1fr 1fr}}
+.tabs button{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.tabs button:hover{border-color:var(--muted);transform:translateY(-1px)}
+.tabs button .ti{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--bg);color:var(--muted)}
+.tabs button .ti svg{width:24px;height:24px}
+.tabs button b{display:block;font-family:var(--f-head);font-size:22px;font-weight:800;line-height:1.1}
+.tabs button small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.tabs button[aria-selected="true"]{border-color:var(--pass);background:var(--pass-soft);box-shadow:0 4px 18px color-mix(in srgb,var(--pass) 25%,transparent)}
+.tabs button[aria-selected="true"] .ti{background:var(--pass);color:var(--panel)}
+.tabs button[aria-selected="true"] small{color:var(--ink)}
+@media (max-width:520px){.tabs{gap:8px}.tabs button{padding:10px 12px;gap:9px}.tabs button .ti{width:36px;height:36px}.tabs button b{font-size:19px}.tabs button small{font-size:12px}}
+#tab-defs,#tab-short,#tab-formulas{margin-top:18px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.jump button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.jump button.nx{border-style:dashed}
+.jump button:hover{border-color:var(--pass)}
+.shg{margin:26px 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.shg h2{margin:0;font-size:24px}.shg span{color:var(--muted);font-size:14px}
+.sht{scroll-margin-top:12px;margin:18px 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sht::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--pass))}
+.shl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.shc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--pass));border-radius:12px;padding:10px 14px;min-width:0}
+.shc{padding:14px 18px}.shc b{font-size:18px}.shc p{margin:6px 0 10px;overflow-x:auto;font-size:16px;line-height:1.55}
+.shc .mt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+.shc .hot{color:var(--panel);background:var(--pass);border-radius:999px;padding:1px 8px;font-weight:700}
+.shc .cr{border:1px dashed var(--line);border-radius:999px;padding:0 8px}
+.shc .mt button{font:inherit;color:var(--safe);background:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;cursor:pointer;margin-left:auto}
+.fxl{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.fr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c,var(--pass));border-radius:12px;padding:8px 14px}
+.fr .fn{font-weight:700}.fr .ff{overflow-x:auto;overflow-y:hidden}.fr .ff .katex-display{margin:4px 0;text-align:left}.fr .ff .katex-display>.katex{text-align:left}
+.fr.ot{background:var(--warn-soft)}
+.shg.ot{margin-top:44px;padding-top:18px;border-top:2px dashed var(--warn)}.shg.ot h2{color:var(--warn)}
+.jump{flex-direction:column;gap:10px}.jr{display:flex;flex-direction:column;gap:6px}.jr>div{display:flex;flex-wrap:wrap;gap:8px}
+.jr .fl{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.jr.nx .fl{color:var(--safe)}.jr .fl{color:var(--pass)}.jr.ot .fl{color:var(--warn)}
+.jump button{border-width:2px}.jump button:not(.nx):not(.ot){border-color:color-mix(in srgb,var(--pass) 55%,var(--line))}.jump button.nx{border-color:color-mix(in srgb,var(--safe) 55%,var(--line));border-style:solid}
+.jump button.ot{border-color:var(--warn);background:var(--warn-soft);color:var(--ink)}
+.dth.ot{color:var(--warn)}.def .kd.sk{color:var(--warn);border-color:var(--warn)}
+.def .slipn{margin:6px 0 8px;padding:8px 12px;border-radius:8px;background:var(--warn-soft);border-left:3px solid var(--warn);font-size:15px}
+.fr .fw{grid-column:2;font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:700px){.fr{grid-template-columns:minmax(0,1fr)}.fr .fw{grid-column:1}}
+.dfbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.dfbar input{flex:1 1 220px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.dfbar button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.dfbar button[aria-pressed="true"]{background:var(--pass-soft);border-color:var(--pass)}
+.dfl{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.def .dt{overflow-x:auto}
+.def h3{font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.def .kd{font-family:var(--f-body);font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.def .ask{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:13px;color:var(--muted);align-items:center}
+.def .ask button{font:inherit;color:var(--safe);background:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;cursor:pointer}
+.def .dt{margin:6px 0 8px}
+.def img.slide{display:block;width:100%;max-width:760px}
+.def .nb{font-family:var(--f-body);font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.def.own .nb{background:var(--pass);color:var(--panel);border-color:var(--pass)}
+.def.own{border-left:4px solid var(--pass)}
+.def .dq{margin:6px 0 2px;font-size:15px}
+.dth{margin-top:26px}
+.def .src{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.goal{margin-top:12px}.goal .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.goal .gh b{font-size:15px}.goal .pct{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:5px 0 4px;position:relative}
+.bar i{display:block;height:100%;border-radius:6px}.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.6}
+.goal .gs{font-size:12.5px;color:var(--muted);line-height:1.45}
+.clock{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.clock input{width:4em;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.clock button{font:inherit;font-size:13px;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+.share{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:8px 0 2px}.share span{font-family:var(--f-mono)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:6px 10px 4px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.plan b{font-family:var(--f-mono);font-weight:500}
+.plan ul{margin:8px 0 0;padding-left:18px}
+.order{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;counter-reset:o}
+.order li{counter-increment:o}
+.order button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 10px 1fr auto;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:8px}
+.order button::before{content:counter(o);font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right}
+.order button:hover,.order button:focus-visible{background:var(--bg)}
+.order .m{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.order .done{text-decoration:line-through;color:var(--muted)}
+.ringhead{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px;font-weight:600}
+/* dialog */
+dialog{border:none;padding:0;background:var(--panel);color:var(--ink);width:min(920px,100vw);max-height:100dvh;height:100dvh;margin:0 0 0 auto;border-left:1px solid var(--line)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+@media (min-width:700px){dialog{height:100dvh}}
+.dh{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0px)) 12px 20px;display:flex;gap:12px;align-items:flex-start;z-index:2}
+.dh h2{flex:1;min-width:0}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.close{all:unset;cursor:pointer;font-size:26px;line-height:1;padding:2px 8px;border-radius:8px;color:var(--muted)}
+.close:hover,.close:focus-visible{background:var(--bg);color:var(--ink)}
+.db{padding:16px 20px 60px;display:flex;flex-direction:column;gap:22px}
+.why{color:var(--muted);font-size:14px}
+.step-h{display:flex;align-items:baseline;gap:10px}
+.step-h .k{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.vid{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.vid .vt{font-weight:600}
+.gp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--pass);color:var(--panel);border-radius:5px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.gp.other{background:var(--opt-soft);color:var(--muted)}
+.vid.is-gp{border-color:var(--pass)}
+.vid .meta{font-size:13px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.seg a{font-family:var(--f-mono);font-size:13px;color:var(--safe);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.seg a:hover{border-color:var(--safe)}
+.seg span{font-size:14px;min-width:0}
+.method{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px}
+.q{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.qh{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:13px;background:var(--bg);font-family:var(--f-mono)}
+.q img{display:block;width:100%;background:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q > img{filter:invert(.9) hue-rotate(180deg)}}
+:root[data-theme="dark"] .q > img{filter:invert(.9) hue-rotate(180deg)}
+.qa{padding:8px 12px 12px}
+.reveal{all:unset;cursor:pointer;font-weight:600;font-size:14px;color:var(--safe);padding:4px 0}
+.reveal:focus-visible{outline:2px solid var(--safe);outline-offset:2px;border-radius:4px}
+.sol,.gn{position:relative}
+.sol{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;overflow-x:auto;min-width:0}
+.sol p{margin:6px 0}
+.sol .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.warn{background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn);padding:6px 10px;border-radius:6px;font-size:14px}
+table.t{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:6px 0;display:block;overflow-x:auto;max-width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:3px 8px;text-align:center;white-space:nowrap}
+table.t th{background:var(--bg);font-weight:600}
+pre.tree{font-family:var(--f-mono);font-size:13px;line-height:1.3;overflow-x:auto;background:var(--bg);padding:8px;border-radius:8px}
+details.more{border-top:1px solid var(--line);padding-top:12px}
+details.more summary{cursor:pointer;font-weight:600;font-family:var(--f-head);font-size:18px}
+.qs{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.gn{margin:8px 12px 0;font-size:14px;color:var(--muted);overflow-x:auto}
+.nosol{font-size:13px;color:var(--muted)}
+.donebox{display:flex;align-items:center;gap:8px;font-weight:600}
+.donebox input{width:20px;height:20px;accent-color:var(--pass)}
+.fig text{font-family:var(--f-body);fill:var(--muted);font-size:11px}
+@media (prefers-reduced-motion:no-preference){.node circle.n{transition:stroke-width .15s}}
+</style>
+
+<link rel="stylesheet" href="../../shared/shell.css"></head><body><script src="../../shared/subjects.js"></script><script src="../../shared/shell.js"></script><div class="wrap">
+  <div class="by"><img src="me.jpg" alt="Md. Mofedul Alam Joy"><div><small>Prepared by</small><b>Md. Mofedul Alam Joy</b> <span>Roll 2309009</span></div></div>
+  <h1>Math 2209 Pass Map</h1>
+  <p class="sub">Complex Variables, Statistics and Special Functions. Built from the 2025 paper first, then 2024 and 2023, then 2015 to 2022. Tap a circle: watch the listed part of the GP Sir (Gajendra Purohit) video, then solve the questions. Open a solution only when you are stuck. The green circle = 4 full questions: 1 of Section A and 3 of Section B.</p>
+
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <button role="tab" id="t-study" data-tab="study" aria-controls="tab-study" aria-selected="true"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><span><b>Study</b><small>Map, questions, solutions, videos</small></span></button>
+    <button role="tab" id="t-defs" data-tab="defs" aria-controls="tab-defs" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg></span><span><b>Definitions</b><small>Class notes first, with screenshots</small></span></button>
+    <button role="tab" id="t-short" data-tab="short" aria-controls="tab-short" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg></span><span><b>Short Definitions</b><small>Short, in the words of the notes</small></span></button>
+    <button role="tab" id="t-formulas" data-tab="formulas" aria-controls="tab-formulas" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h-2a3 3 0 0 0-3 3v12a2 2 0 0 1-2 2H7M7 11h7M15 13l5 6M20 13l-5 6"/></svg></span><span><b>Formulas at a Glance</b><small>Every formula you need, short</small></span></button>
+  </nav>
+  <div class="top" id="tab-study" role="tabpanel" aria-labelledby="t-study">
+    <div class="mapbox">
+      <div class="srch" id="srch">
+        <p class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Search the whole map</p>
+        <p class="sx">Search anything in this roadmap: topics, past questions (like "2025 1a"), solutions, videos and definitions. Tap a result to jump straight to it.</p>
+        <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="sq" type="search" placeholder="Type a word or question number" aria-label="Search the whole map" aria-controls="sres" autocomplete="off"></div>
+        <div class="sres" id="sres" hidden role="listbox" aria-label="Search results">
+          <div class="fg"><span class="fl">Section</span><div class="ch">
+            <button data-ss="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</button><button data-ss="A" aria-pressed="false" style="--c:var(--safe)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg>Section A · Complex</button><button data-ss="B" aria-pressed="false" style="--c:var(--bonus)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Section B · Statistics</button></div></div>
+          <div class="fg"><span class="fl">Show only</span><div class="ch">
+            <button data-st="t" aria-pressed="false" style="--c:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Topics</button><button data-st="q" aria-pressed="false" style="--c:var(--safe)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg>Questions</button><button data-st="v" aria-pressed="false" style="--c:var(--bonus)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Videos</button><button data-st="definition" aria-pressed="false" style="--c:var(--pass)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Definitions</button><button data-st="theorem" aria-pressed="false" style="--c:var(--pass)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg>Theorems</button></div></div>
+          <p class="fhint">Tap a filter to narrow the results. Tap it again to turn it off.</p><hr>
+          <p class="gs" id="sn"></p><div id="sl"></div></div></div>
+      <svg class="map" id="map" viewBox="0 0 1200 1200" role="img" aria-label="Topic map. Inner rings are more important."></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Your progress</h2>
+        <div id="goals"></div>
+        <div class="clock" id="clock"></div>
+      </div>
+      <div class="card plan">
+        <h2>How you pass</h2>
+        <p style="margin:6px 0 0">The paper has 210 marks. Answer any 3 of 4 questions in each section, 35 marks each. The green circle makes 1 full question of Section A and 3 full questions of Section B ready, every part.</p>
+        <ul>
+          <li><b>Section B, 3 questions: Q5, Q6 and Q7.</b> Statistics and probability. This section is easier, so start here. Learn mean, dispersion and probability first: least time, most marks. Skip Q8 (Legendre).</li>
+          <li><b>Section A, 1 question: Q1.</b> Limit, analytic function, complex numbers and singular points. It comes every year with nearly the same parts.</li>
+          <li><b>Next, for good marks:</b> the blue ring. Heat equation, Cauchy and residues give 2 more questions in Section A. Skip Bessel.</li>
+          <li>Practice more than you read. Write each answer with a calculator before you open the solution.</li>
+        </ul>
+        <div id="marks"></div>
+      </div>
+      <div class="card">
+        <h2>Study order</h2>
+        <p class="gs" style="margin:4px 0 8px">Inside each ring: most marks per hour of study first (marks in the 2025, 2024 and 2023 papers divided by study hours). On a tie, the shorter topic first. A topic that needs another one comes after it.</p>
+        <div id="order"></div>
+      </div>
+    </div>
+  </div>
+  <section id="tab-defs" role="tabpanel" aria-labelledby="t-defs" hidden>
+    <p class="sub" style="margin:0 0 12px">Grouped by topic, green circle first. Green cards come from the class notes (Alhaz Sir, Munni Miss): the question, the answer and the note screenshot. Grey cards are question bank definitions that the class notes do not have, from Yaad Bhai's notes.</p>
+    <div class="srch dsrch">
+      <p class="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>Search the definitions</p>
+      <p class="sx">Type a term, like "harmonic" or "median". Use the filters below to show one section or one kind only.</p>
+      <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="dfq" type="search" placeholder="Type a term" aria-label="Search the definitions" autocomplete="off"></div>
+      <div class="fg" style="margin-top:12px"><span class="fl">Section</span><div class="ch">
+        <button data-ds="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</button><button data-ds="A" aria-pressed="false" style="--c:var(--safe)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg>Section A · Complex</button><button data-ds="B" aria-pressed="false" style="--c:var(--bonus)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Section B · Statistics</button></div></div>
+      <div class="fg" style="margin-bottom:0"><span class="fl">Show only</span><div class="ch">
+        <button data-dk="definition" aria-pressed="false" style="--c:var(--pass)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Definitions</button><button data-dk="theorem" aria-pressed="false" style="--c:var(--pass)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg>Theorems</button></div></div>
+    </div>
+    <div class="jump" id="dfj"></div><p class="gs" id="dfn"></p>
+    <div class="dfl" id="dfl"></div>
+  </section>
+  <section id="tab-short" role="tabpanel" aria-labelledby="t-short" hidden>
+    <p class="sub" style="margin:0 0 12px">The definitions the question bank asks, in the exact words of the notes: class notes first, Yaad Bhai's notes where the class notes do not have it. "Asked 3 times" or more is green: learn those first. "Core" = not asked yet, but you need it. Tap "Full note" for the screenshot.</p>
+    <div class="jump" id="shj"></div><div id="shb"></div>
+  </section>
+  <section id="tab-formulas" role="tabpanel" aria-labelledby="t-formulas" hidden>
+    <p class="sub" style="margin:0 0 12px">Every formula by topic, with one line on what the letters mean. Read it once before the exam.</p>
+    <div class="jump" id="fxj"></div><div id="fxb"></div>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dh"><h2 id="dlg-title"></h2><button class="close" id="dlg-close" aria-label="Close">×</button></div>
+  <div class="db" id="dlg-body"></div>
+</dialog>
+
+<link rel="stylesheet" href="viz.css">
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script src="questions.js"></script>
+<script src="old.js"></script>
+<script src="videos.js"></script>
+<script src="groups.js"></script>
+<script src="viz.js"></script>
+<script src="full.js"></script>
+<script src="notes.js"></script>
+<script src="defs.js"></script>
+<script src="ours.js"></script>
+<script src="short.js"></script>
+<script>
+const RINGS={
+  pass:{name:"Ring 1 · Green circle",tag:"4 full questions: 1 of Section A, 3 of Section B. Every part",r:260,c:"--pass",s:"--pass-soft"},
+  safe:{name:"Ring 2 · More of Section A",tag:"Completes 3 questions in Section A",r:430,c:"--safe",s:"--safe-soft"},
+  bonus:{name:"Ring 3 · 4th question",tag:"Legendre and Bessel, only after rings 1 and 2",r:530,c:"--bonus",s:"--bonus-soft"}
+};
+// h = hour estimate. rr = radius override. v = videos to show before "Extra videos" (default 2).
+// The order on the page is computed below: ring first, then most marks per hour, and a topic comes after its pre topics.
+// Green circle rule: every part of a chosen question must have a green topic. Section A Q1 = C1 C2 C3 C6. Section B Q5, Q6, Q7 = T1 to T7.
+const TOPICS=[
+ {id:"T2",h:1,ring:"pass",ang:60,rr:215,name:"Mean, median, mode (grouped data)",short:["Mean","median mode"],why:"Section B, Q5 and Q6. 2025 5(c), 5(d), 6(a) = 21 marks. 2024 6(b) asks mean, median and mode (part of 25 marks). 2023 5(b), 6(b) = 22 marks. Fixed formulas, fast."},
+ {id:"T3",pre:["T2"],h:2,ring:"pass",ang:10,rr:215,name:"Dispersion: MD, QD, SD, variance, percentiles",short:["Dispersion","SD, MD, QD"],why:"Section B, Q6. 2025 6(b) = 10 marks. 2024 Q6 = 35 marks (6(b) = 25 is one big table). 2023 5(c), 6(a) = 23 marks."},
+ {id:"T5",h:3,ring:"pass",ang:-40,rr:215,name:"Probability & random variables",short:["Probability","pmf, pdf"],why:"Section B, Q6, Q7 and Q8. 2025 6(c, d, e), 7(a), 8(a) = 43 marks. 2024 7(c) = 10 marks. 2023 Q7 and 6(c) = 50 marks. The biggest topic of the paper."},
+ {id:"T1",h:2,ring:"pass",ang:85,rr:320,name:"Data, graphs & frequency curves",short:["Data &","graphs"],why:"Section B, Q5. 2025 5(a), 5(b) = 16 marks. 2024 Q5 = 35 marks (all of it). 2023 5(a) = 10 marks. Easy theory and drawing. Q5 is not complete without it."},
+ {id:"T6",pre:["T5"],h:2,ring:"pass",ang:-65,rr:320,v:3,name:"Distributions: binomial, Poisson, normal",short:["Binomial","normal"],why:"Section B, Q7. 2025 7(b, c, d) = 25 marks. 2023 8(c) = 13 marks. Not in 2024. Three formulas and one table. Q7 of 2025 is not complete without it."},
+ {id:"T4",pre:["T3"],h:1.5,ring:"pass",ang:35,rr:320,name:"Moments, skewness, kurtosis",short:["Moments","β1, β2"],why:"Section B, Q7 of 2024: 7(a) = 15 marks. Not in 2025 or 2023. Same table as SD, then β1, β2."},
+ {id:"T7",h:1,ring:"pass",ang:-15,rr:320,name:"Test of significance (proportions)",short:["Test of","signif."],why:"Section B, Q7 of 2024: 7(b) = 10 marks. Not in 2025 or 2023. One formula, then compare z with 1.96."},
+ {id:"C3",pre:["C1","C2"],h:2.5,ring:"pass",ang:180,rr:215,name:"Analytic functions, C-R, harmonic, Milne-Thomson",short:["Analytic","C-R, M-T"],why:"Section A, Q1 every year. 2025 1(c) = 15 marks. 2024 1(c), 2(a), 4(a) = 32 marks. 2023 1(c), 2(a) = 24 marks."},
+ {id:"C1",h:1.5,ring:"pass",ang:130,rr:215,name:"Complex numbers, roots, log",short:["Complex","numbers"],why:"Section A. 2025 3(a) = 10 marks. 2024 1(a) = 10 marks. 2023 1(a), 1(b) = 15 marks. Fixed method, fast."},
+ {id:"C2",h:1.5,ring:"pass",ang:155,rr:320,name:"Limit, continuity, differentiability",short:["Limit &","continuity"],why:"Section A, Q1 every year. 2025 1(b) = 10, 2024 1(b) = 10, 2023 1(d) = 10 marks."},
+ {id:"C6",pre:["C3"],h:2.5,ring:"pass",ang:235,rr:265,name:"Singular points, Taylor & Laurent series",short:["Taylor","Laurent"],why:"Section A. 2025 1(a), 3(b) = 20 marks. 2024 3(c, d, e) = 22 marks. 2023 2(b, c, d) = 21 marks. 2025 Q1 is not complete without it. It also makes 2023 Q2 complete."},
+ {id:"P1",h:2,ring:"safe",ang:255,v:3,name:"Heat and wave equation (1-D)",short:["Heat,","wave eq."],why:"Section A. 2025 3(c) = 15 marks (heat). 2023 4(b) = 20 marks (wave). Not in 2024. One method for both. Completes 2025 Q3."},
+ {id:"C5",pre:["C3"],h:2,ring:"safe",ang:205,name:"Cauchy theorem & integral formula",short:["Cauchy","integral"],why:"Section A. 2025 2(a), 2(b) = 19 marks. 2024 2(c), 3(a), 3(b) = 28 marks. 2023 3(a) = 15 marks. The next question to learn after the green circle."},
+ {id:"C7",pre:["C6","C5"],h:3,ring:"safe",ang:230,name:"Residues & contour integration",short:["Residues","contour"],why:"Section A. 2025 2(c) = 16 marks. 2023 3(b), 4(a) = 35 marks. Not in 2024. Completes 2025 Q2 and 2023 Q3."},
+ {id:"C4",pre:["C1"],h:1,ring:"safe",ang:180,name:"Complex line integral along a path",short:["Line","integral"],why:"Section A. 2024 2(b) = 10 marks. Not in 2025 or 2023. Put z = x + iy on the path and integrate. Short. Completes 2024 Q2."},
+ {id:"S2",h:3,ring:"bonus",ang:310,name:"Legendre polynomials",short:["Legendre"],why:"Section B, Q8. 2025 8(b), 8(c) = 25 marks. 2024 Q8 = 35 marks. Not in 2023. Proofs, slow. 2025 8(b) alone is easy: learn it first."},
+ {id:"S1",h:3.5,ring:"bonus",ang:283,name:"Bessel functions",short:["Bessel"],why:"2025 Q4 = 35 marks (Section A). 2024 4(b, c, d) = 28 marks. 2023 8(a, b) = 22 marks. Long proofs, slow."}
+];
+const LINKS=[];
+const CX=600,CY=600,$=s=>document.querySelector(s),css=v=>`var(${v})`;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=store.get("m2209-done")||{};
+const YEARS=[...new Set(window.QUESTIONS.map(q=>q.year))].sort((a,b)=>b-a),lst=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:""+a[0],YT=lst(YEARS);
+const OLDY=(ys=>Math.min(...ys)+" to "+Math.max(...ys))((window.OLDQ||[]).map(q=>q.year));
+const allQ=()=>[...window.QUESTIONS.map(q=>({...q,main:true})),...(window.OLDQ||[])];
+const qsFor=id=>allQ().filter(q=>q.topic===id);
+const marksFor=id=>qsFor(id).filter(q=>q.main).reduce((a,q)=>a+q.marks,0);
+// Study order inside each ring: 1) most marks per hour of study (marks in the papers of questions.js / hours),
+// 2) fewer hours first on a tie, 3) a topic always comes after the topics it needs (pre).
+const RANK={pass:0,safe:1,bonus:2},rate=t=>marksFor(t.id)/(t.h||1);
+(()=>{const o=[...TOPICS].sort((a,b)=>RANK[a.ring]-RANK[b.ring]||rate(b)-rate(a)||(a.h||0)-(b.h||0)),out=[];
+  const put=t=>{if(out.includes(t))return;(t.pre||[]).map(p=>TOPICS.find(x=>x.id===p)).filter(p=>p&&p.ring===t.ring).forEach(put);out.push(t)};
+  o.forEach(put);TOPICS.splice(0,TOPICS.length,...out)})();
+const pos=t=>{const r=t.rr||RINGS[t.ring].r,a=t.ang*Math.PI/180;return[CX+r*Math.cos(a),CY-r*Math.sin(a)]};
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function drawMap(){
+  const svg=$("#map");svg.innerHTML="";
+  ["bonus","safe","pass"].forEach(k=>{const R=RINGS[k];el("circle",{cx:CX,cy:CY,r:{pass:380,safe:490,bonus:592}[k],fill:css(R.s),stroke:css(R.c),"stroke-opacity":.35,"stroke-width":1.5},svg)});
+  [["Section A · Complex",20,40,"start"],["Section B · Statistics",1180,40,"end"],["Outer ring: only for top marks",1180,1185,"end"]].forEach(([t,x,y,a])=>{const e=el("text",{x,y,"text-anchor":a,"font-size":24,"font-weight":600,style:"fill:var(--muted);font-family:var(--f-head)"},svg);e.textContent=t});
+  const P={};TOPICS.forEach(t=>P[t.id]=pos(t));
+  TOPICS.filter(t=>t.ring==="pass").forEach(t=>el("line",{x1:CX,y1:CY,x2:P[t.id][0],y2:P[t.id][1],stroke:css("--pass"),"stroke-width":2,"stroke-opacity":.55},svg));
+  LINKS.forEach(([a,b])=>el("line",{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:css("--muted"),"stroke-width":1.6,"stroke-dasharray":"5 5","stroke-opacity":.6},svg));
+  el("circle",{cx:CX,cy:CY,r:86,fill:css("--panel"),stroke:css("--ink"),"stroke-width":2},svg);
+  [["Math 2209",-6,32,700],["1 A + 3 B first",28,20,500]].forEach(([s,dy,fs,w])=>{const e=el("text",{x:CX,y:CY+dy,"text-anchor":"middle","font-size":fs,"font-weight":w,style:"font-family:var(--f-head)"},svg);e.textContent=s});
+  TOPICS.forEach((t,i)=>{
+    const [x,y]=P[t.id],R=RINGS[t.ring],m=marksFor(t.id),rad=52;
+    const g=el("g",{class:"node",tabindex:0,role:"button","aria-label":`${t.name}. ${R.name}. ${m} marks in ${YT}.`},svg);
+    el("circle",{class:"n",cx:x,cy:y,r:rad,fill:css("--panel"),stroke:css(R.c),"stroke-width":done[t.id]?6:3},g);
+    t.short.forEach((s,j)=>{const e=el("text",{x,y:y-(t.short.length-1)*11+j*22-6,"text-anchor":"middle","font-size":t.short.length>1&&j?16:20,"font-weight":j?400:600},g);e.textContent=s});
+    const b=el("text",{x,y:y+rad-13,"text-anchor":"middle","font-size":15,style:`fill:var(${R.c});font-family:var(--f-mono)`},g);b.textContent=done[t.id]?"✓ done":`${m} mk`;
+    g.addEventListener("click",()=>openTopic(t.id));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTopic(t.id)}});
+  });
+  $("#legend").innerHTML=Object.values(RINGS).map(R=>`<span><i class="dot" style="background:var(${R.c})"></i>${R.name}: ${R.tag}</span>`).join("")+`<span>mk = marks in the ${YT} papers</span>`;
+}
+const GOALS=[{k:"pass",name:"Green circle: 1 question of A + 3 of B",rings:["pass"],c:"--pass"},{k:"good",name:"3 + 3 questions (rings 1 + 2)",rings:["pass","safe"],c:"--safe"}];
+let exam=store.get("m2209-exam")||"";
+const W=id=>Math.max(marksFor(id),5);
+const gTot=g=>TOPICS.filter(t=>g.rings.includes(t.ring)).reduce((a,t)=>a+W(t.id),0);
+const share=(g,id)=>g.rings.includes(TOPICS.find(t=>t.id===id).ring)?W(id)/gTot(g):0;
+const hoursFor=id=>{const t=TOPICS.find(x=>x.id===id);return t.h||0};
+const fh=h=>h<1?Math.round(h*60)+" min":(Math.round(h*2)/2)+" h";
+const pct=x=>Math.round(x*100)+"%";
+function drawGoals(){
+  const days=exam?Math.ceil((new Date(exam+"T09:00")-Date.now())/864e5):null;
+  $("#goals").innerHTML=GOALS.map(g=>{
+    const ts=TOPICS.filter(t=>g.rings.includes(t.ring)),d=ts.filter(t=>done[t.id]).reduce((a,t)=>a+share(g,t.id),0);
+    const left=ts.filter(t=>!done[t.id]).reduce((a,t)=>a+hoursFor(t.id),0);
+    return `<div class="goal"><div class="gh"><b style="color:var(${g.c})">${g.name}</b><span class="pct">${pct(d)}</span></div>
+    <div class="bar"><i style="width:${d*100}%;background:var(${g.c})"></i></div>
+    <div class="gs">${ts.filter(t=>done[t.id]).length} of ${ts.length} topics · about ${fh(left)} of study left${days>0?` · ${fh(left/days)} per day until the exam`:""}</div></div>`}).join("");
+  $("#clock").innerHTML=`<label>Exam date <input id="exd" type="date" value="${exam}" style="width:auto"></label>
+    <span>${days===null?"Set the date to see the days left.":days>0?`<b>${days} day${days>1?"s":""} left</b>`:days===0?"<b>Exam today</b>":"Exam date is past"}</span>
+    <span>Times are estimates per topic.</span>`;
+  $("#exd").onchange=e=>{exam=e.target.value;store.set("m2209-exam",exam);drawGoals()};
+}
+let tgt=store.get("m2209-tgt")||{pass:120,good:150};
+function paperScore(year,isDone){
+  const sec={A:{},B:{}};
+  window.QUESTIONS.filter(q=>q.year===year).forEach(q=>{const n=parseInt(q.q),S=n<=4?"A":"B";sec[S][n]=(sec[S][n]||0)+(isDone(q.topic)?q.marks:0)});
+  const best=o=>Object.values(o).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0);
+  return {A:best(sec.A),B:best(sec.B)};
+}
+function drawMarks(){
+  const ring=r=>id=>r.includes(TOPICS.find(t=>t.id===id)?.ring);
+  const rows=YEARS.map(y=>{
+    const now=paperScore(y,id=>!!done[id]),r1=paperScore(y,ring(["pass"])),r2=paperScore(y,ring(["pass","safe"]));
+    const tot=o=>o.A+o.B,n=tot(now),st=n>=tgt.good?["Good marks","--safe"]:n>=tgt.pass?["Pass","--pass"]:["Below pass","--warn"];
+    return `<div class="goal"><div class="gh"><b>If the exam is like ${y}</b><span class="pct">${n} / 210</span></div>
+    <div class="bar mk"><i style="width:${n/2.1}%;background:var(${st[1]})"></i><u style="left:${tgt.pass/2.1}%" title="pass"></u><u class="g" style="left:${tgt.good/2.1}%" title="good marks"></u></div>
+    <div class="gs"><b style="color:var(${st[1]})">${st[0]}</b> · Section A ${now.A} / 105 · Section B ${now.B} / 105</div>
+    <div class="gs">Ring 1 done: ${tot(r1)} · Rings 1 + 2 done: ${tot(r2)}</div></div>`});
+  $("#marks").innerHTML=`<h2 style="margin-top:16px">Expected marks</h2>${rows.join("")}
+   <div class="tg"><label>Pass at <input id="tp" type="number" min="1" max="210" value="${tgt.pass}"></label><label>Good marks at <input id="tgd" type="number" min="1" max="210" value="${tgt.good}"></label></div>
+   <p class="gs">Counts the marks of every ${YT} question part whose topic you ticked, best 3 questions per section. Assumes a full answer, so aim well above the pass line.</p>`;
+  const upd=()=>{tgt={pass:+$("#tp").value||120,good:+$("#tgd").value||150};store.set("m2209-tgt",tgt);drawMarks()};
+  $("#tp").onchange=upd;$("#tgd").onchange=upd;
+}
+function drawAll(){drawMap();drawOrder();drawGoals();drawMarks()}
+function drawOrder(){
+  let h="",last="";
+  TOPICS.forEach(t=>{if(t.ring!==last){if(last)h+="</ol>";h+=`<div class="ringhead" style="color:var(${RINGS[t.ring].c})">${RINGS[t.ring].name}</div><ol class="order" start="${TOPICS.indexOf(t)+1}" style="counter-reset:o ${TOPICS.indexOf(t)}">`;last=t.ring}
+    h+=`<li><button data-id="${t.id}"><i class="dot" style="background:var(${RINGS[t.ring].c})"></i><span class="${done[t.id]?"done":""}">${t.name}${t.pre?`<small class="pre">after ${t.pre.map(p=>TOPICS.find(x=>x.id===p).short.join(" ")).join(", ")}</small>`:""}</span><span class="m">${t.ring==="pass"?`Green ${pct(share(GOALS[0],t.id))} · 3Q ${pct(share(GOALS[1],t.id))}`:t.ring==="safe"?`3Q ${pct(share(GOALS[1],t.id))}`:"extra"} · ${Math.round(rate(t))} mk/h${hoursFor(t.id)?" · "+fh(hoursFor(t.id)):""}</span></button></li>`});
+  $("#order").innerHTML=h+"</ol>";
+  $("#order").querySelectorAll("button").forEach(b=>b.onclick=()=>openTopic(b.dataset.id));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NOTE=id=>(window.NOTES||{})[id],hasSol=q=>!!(q&&(q.sol||NOTE(q.id)));
+function solHTML(q){const n=NOTE(q.id);if(!n)return q.sol;const w=q.sol||n.work;
+  return `<p class="src">From: ${esc((n.src||"").replace(/^(?=[AB]\d)/,"Yaad Bhai ").replace(/; (?=[AB]\d)/g,"; Yaad Bhai "))}</p><h4>From the notes</h4>${n.slides||""}${w?`<h4>Worked solution</h4>${w}`:""}${n.write||""}`}
+function qCard(q){
+  const has=hasSol(q);
+  return `<div class="q" data-qid="${esc(q.id)}"><div class="qh"><span>${q.year} · Q${esc(q.q)}</span><span>${q.marks} marks</span></div>
+  <img src="q/${q.id}.png" alt="${esc(q.text||`${q.year} question ${q.q}`)}" loading="lazy">
+  <div class="qa">${has?`<button class="reveal" aria-expanded="false">Show solution</button><div class="sol" hidden data-sol="${esc(q.id)}"></div>`:`<span class="nosol">No written solution yet. Use the same steps as the solved ${q.topic} questions above.</span>`}</div></div>`;
+}
+const byId=id=>allQ().find(x=>x.id===id);
+function gCard(g){
+  const ms=g.ids.map(byId).filter(Boolean),a=byId(g.answer)||ms.find(hasSol),f=ms[0],has=hasSol(a);
+  return `<div class="q grp" data-qids="${esc(g.ids.join(" "))}"><div class="qh"><span>Asked ${ms.length} times · ${ms.map(m=>m.year+" Q"+esc(m.q)).join(", ")}</span><span>${f.marks} marks</span></div>
+  ${ms.map((m,i)=>`${i?`<div class="qv">${m.year} · Q${esc(m.q)} · ${m.marks} marks</div>`:""}<img src="q/${m.id}.png" alt="${esc(m.text||"")}" loading="lazy">`).join("")}
+  ${g.note?`<p class="gap gn">${esc(g.note)}</p>`:""}${g.gap?`<p class="gap warn">Not fully covered: ${esc(g.gap)}</p>`:""}
+  <div class="qa">${has?`<button class="reveal" aria-expanded="false">Show solution (one for all ${ms.length})</button><div class="sol" hidden data-sol="${esc(a.id)}"></div>`:`<span class="nosol">No written solution yet.</span>`}</div></div>`;
+}
+function cards(list){
+  const G=(window.GROUPS||[]),seen=new Set(),out=[];
+  list.forEach(q=>{if(seen.has(q.id))return;const g=G.find(g=>g.ids.includes(q.id));
+    if(g){g.ids.forEach(i=>seen.add(i));out.push(gCard(g))}else{seen.add(q.id);out.push(qCard(q))}});
+  return out.join("");
+}
+function openTopic(id){
+  if(!NAV.pop&&!($("#dlg").open&&NAV.topic===id))navPush({view:"topic",topic:id});NAV.topic=id;
+  const t=TOPICS.find(x=>x.id===id),R=RINGS[t.ring],qs=qsFor(id);
+  const mainIds=new Set(qs.filter(q=>q.main).map(q=>q.id)),inMain=q=>mainIds.has(q.id)||(window.GROUPS||[]).some(g=>g.ids.includes(q.id)&&g.ids.some(i=>mainIds.has(i)));
+  const main=qs.filter(inMain).sort((a,b)=>b.year-a.year),old=qs.filter(q=>!inMain(q)).sort((a,b)=>b.year-a.year);
+  const vids=[...((window.VIDEOS||{})[id]||[])].sort((a,b)=>(b.gp?1:0)-(a.gp?1:0));
+  $("#dlg-title").innerHTML=`<span class="chip" style="background:var(${R.s});color:var(${R.c})">${R.name}</span>${esc(t.name)}`;
+  const vcard=(v,i)=>`<div class="vid${v.gp?" is-gp":""}" data-vt="${esc(v.title)}"><div class="vt">${v.gp?'<span class="gp">GP Sir</span>':'<span class="gp other">Other channel</span>'}${i+1}. ${esc(v.title)}</div>
+    <div class="meta">${v.gp?"Dr. Gajendra Purohit":"No GP Sir video covers this part"}${v.verified&&v.verified!=="none"?` · timestamps from ${esc(v.verified)}`:" · timestamps not verified, watch from start"}</div>
+    ${(v.segments||[]).map(s=>`<div class="seg"><a href="${segUrl(v,s)}" target="_blank" rel="noopener">${esc(s.start||"0:00")}${s.end?" → "+esc(s.end):""}</a><span>${esc(s.covers||"")}</span></div>`).join("")||`<div class="seg"><a href="${esc(v.url)}" target="_blank" rel="noopener">Open video</a></div>`}
+    ${v.method?`<div class="method"><b>Method used:</b> ${esc(v.method)}</div>`:""}</div>`;
+  const vh=vids.slice(0,t.v||2).map(vcard).join("")+(vids.length>(t.v||2)?`<details class="more"><summary>Extra videos (${vids.length-(t.v||2)}), only if still stuck</summary><div class="qs">${vids.slice(t.v||2).map((v,i)=>vcard(v,i+(t.v||2))).join("")}</div></details>`:"");
+  $("#dlg-body").innerHTML=`<p class="why">${esc(t.why)}</p>
+   <div class="share">${t.ring==="pass"?`<span style="color:var(--pass)">${pct(share(GOALS[0],id))} of the green circle</span>`:""}${["pass","safe"].includes(t.ring)?`<span style="color:var(--safe)">${pct(share(GOALS[1],id))} of rings 1 + 2</span>`:`<span>4th question topic. Only after rings 1 and 2.</span>`}<span>Time: about ${fh(t.h||0)}</span></div>
+   <label class="donebox"><input type="checkbox" id="donechk" ${done[id]?"checked":""}> I finished this topic</label>
+   <section><div class="step-h"><span class="k">Step 1</span><h3>Watch</h3></div><div class="qs">${vh}</div></section>
+   <section><div class="step-h"><span class="k">Step 2</span><h3>Solve: ${YT}</h3></div><div class="qs">${cards(main)||'<p class="nosol">No ${YT} question on this topic.</p>'}</div></section>
+   ${old.length?`<details class="more"><summary>More practice: ${OLDY} (${old.length})</summary><div class="qs">${cards(old)}</div></details>`:""}`;
+  $("#dlg-body").querySelectorAll(".gn").forEach(e=>{try{renderMathInElement(e,{delimiters:[{left:"$",right:"$",display:false}],throwOnError:false})}catch(x){}});
+  $("#dlg-body").querySelectorAll(".reveal").forEach(b=>b.onclick=()=>{
+    const s=b.nextElementSibling,open=s.hidden;
+    if(open&&!s.dataset.r){const q=allQ().find(x=>x.id===s.dataset.sol);s.innerHTML=solHTML(q)+((window.VIZ||{})[q.id]?`<section class="viz"><h4>Memory picture</h4>${window.VIZ[q.id]}</section>`:"");figs(s);slides(s);try{renderMathInElement(s,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}s.dataset.r=1}
+    s.hidden=!open;b.textContent=open?"Hide solution":"Show solution";b.setAttribute("aria-expanded",open)});
+  $("#donechk").onchange=e=>{done[id]=e.target.checked;store.set("m2209-done",done);drawAll()};
+  const d=$("#dlg");if(!d.open)d.showModal();$("#dlg-body").scrollTop=0;d.scrollTop=0;
+}
+function slides(root){
+  root.querySelectorAll("img.slide").forEach(im=>{
+    if(im.closest("figure.sl"))return;
+    const f=(im.getAttribute("src")||"").replace(/^s\//,""),full=(window.FULL||{})[f];
+    const fig=document.createElement("figure");fig.className="sl";
+    const dk=im.cloneNode();dk.className="slide dk";dk.src="s/dark/"+f;dk.loading="lazy";im.classList.add("lt");
+    im.replaceWith(fig);fig.append(im,dk);
+    const cap=document.createElement("figcaption");
+    cap.innerHTML=`${full?`<a href="s/full/${full}" target="_blank" rel="noopener">See full page</a>`:""}<button class="ob" type="button">Show original colours</button>`;
+    cap.querySelector(".ob").onclick=e=>{const o=fig.classList.toggle("orig");e.target.textContent=o?"Show dark version":"Show original colours"};
+    fig.append(cap);
+  });
+}
+function toSec(s){if(!s)return 0;const p=String(s).split(":").map(Number);return p.reduce((a,b)=>a*60+b,0)}
+function segUrl(v,s){const id=v.id||((v.url||"").match(/[?&]v=([\w-]{11})/)||[])[1];return id?`https://www.youtube.com/watch?v=${id}&t=${toSec(s.start)}s`:v.url}
+// small figures inside solutions
+function figs(root){
+  root.querySelectorAll(".hist").forEach(h=>{
+    const b=h.dataset.b.split(",").map(Number),f=h.dataset.f.split(",").map(Number),W=560,H=260,l=40,bt=40,mx=Math.max(...f),n=f.length,bw=(W-l-10)/n;
+    let s=`<svg class="fig" viewBox="0 0 ${W} ${H}" style="max-width:100%"><line x1="${l}" y1="${H-bt}" x2="${W-5}" y2="${H-bt}" stroke="currentColor" opacity=".5"/><line x1="${l}" y1="10" x2="${l}" y2="${H-bt}" stroke="currentColor" opacity=".5"/>`;
+    f.forEach((v,i)=>{const hh=(H-bt-20)*v/mx;s+=`<rect x="${l+i*bw}" y="${H-bt-hh}" width="${bw}" height="${hh}" fill="var(--safe-soft)" stroke="var(--safe)"/><text x="${l+i*bw+bw/2}" y="${H-bt-hh-4}" text-anchor="middle">${v}</text>`});
+    b.forEach((v,i)=>s+=`<text x="${l+i*bw}" y="${H-bt+14}" text-anchor="middle">${v}</text>`);
+    s+=`<text x="${(W+l)/2}" y="${H-6}" text-anchor="middle">${h.dataset.x||""}</text><text x="12" y="${(H-bt)/2}" transform="rotate(-90 12 ${(H-bt)/2})" text-anchor="middle">Frequency</text></svg>`;h.innerHTML=s});
+  root.querySelectorAll(".curves").forEach(c=>{
+    const P=[["Symmetrical","M5 70 C30 70 35 10 60 10 C85 10 90 70 115 70"],["Positively skewed","M5 70 C15 70 25 10 40 10 C60 10 80 66 115 70"],["Negatively skewed","M5 70 C40 66 60 10 80 10 C95 10 105 70 115 70"],["J-shaped","M5 70 C60 68 95 50 115 8"],["Reverse J","M5 8 C25 50 60 68 115 70"],["U-shaped","M5 8 C25 70 95 70 115 8"],["Bimodal","M5 70 C20 70 25 15 40 15 C55 15 52 45 60 45 C68 45 65 15 80 15 C95 15 100 70 115 70"]];
+    c.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:10px">${P.map(([n,d])=>`<svg class="fig" viewBox="0 0 120 95" width="120"><path d="${d}" fill="none" stroke="var(--safe)" stroke-width="2.5"/><line x1="5" y1="72" x2="115" y2="72" stroke="currentColor" opacity=".4"/><text x="60" y="90" text-anchor="middle">${n}</text></svg>`).join("")}</div>`});
+  root.querySelectorAll(".step").forEach(c=>{
+    c.innerHTML=`<svg class="fig" viewBox="0 0 320 150" style="max-width:100%"><line x1="20" y1="120" x2="310" y2="120" stroke="currentColor" opacity=".5"/><line x1="160" y1="10" x2="160" y2="130" stroke="currentColor" opacity=".3"/>
+    <path d="M20 120 H80 M80 96 H160 M160 36 H240 M240 12 H310" stroke="var(--safe)" stroke-width="3"/>
+    <circle cx="80" cy="96" r="4" fill="var(--safe)"/><circle cx="160" cy="36" r="4" fill="var(--safe)"/><circle cx="240" cy="12" r="4" fill="var(--safe)"/>
+    <circle cx="80" cy="120" r="4" fill="var(--panel)" stroke="var(--safe)"/><circle cx="160" cy="96" r="4" fill="var(--panel)" stroke="var(--safe)"/><circle cx="240" cy="36" r="4" fill="var(--panel)" stroke="var(--safe)"/>
+    <text x="80" y="138" text-anchor="middle">−2</text><text x="160" y="138" text-anchor="middle">0</text><text x="240" y="138" text-anchor="middle">2</text>
+    <text x="300" y="30" text-anchor="end">1.0</text><text x="200" y="54" text-anchor="middle">0.7</text><text x="120" y="90" text-anchor="middle">0.2</text></svg>`});
+}
+// Definitions tab
+let dfS="all",dfK="";
+function qLabel(id){const q=allQ().find(x=>x.id===id);return q?`${q.year} Q${q.q}`:id}
+function jumpBar(el,pre,topics){const S=window.SHORT,tn=id=>(S.names||{})[id]||(TOPICS.find(t=>t.id===id)||{}).name||id;
+  const G=S.groups.map(g=>({...g,topics:g.topics.filter(t=>topics.includes(t))}));const seen=new Set(G.flatMap(g=>g.topics));const rest=topics.filter(t=>!seen.has(t));
+  if(rest.length){const o=G.find(g=>g.other);if(o)o.topics.push(...rest);else G.push({name:"Other topics",other:1,topics:rest})}
+  el.innerHTML=G.filter(g=>g.topics.length).map((g,gi)=>`<div class="jr${g.other?" ot":gi?" nx":""}"><span class="fl">${esc(g.name)}</span><div>${g.topics.map(t=>`<button class="${g.other?"ot":gi?"nx":""}" data-j="${pre}-${t}">${esc(tn(t))}</button>`).join("")}</div></div>`).join("")}
+let DL=null;const TORD=window.SHORT.groups.filter(g=>!g.other).flatMap(g=>g.topics);
+function defList(){if(DL)return DL;const O=window.OURS||[],D=window.DEFS||[];const used=new Set(O.map(o=>o.defs).filter(Boolean));
+  const tops=window.SHORT.groups.flatMap(g=>g.topics);[...O,...D].forEach(x=>{if(!tops.includes(x.topic))tops.push(x.topic)});DL=[];
+  tops.forEach(t=>{O.forEach((o,i)=>{if(o.topic!==t)return;const di=o.defs?D.findIndex(d=>d.term===o.defs):-1;DL.push({...o,k:"o"+i,ours:1,section:tSec(o.topic),ids:di<0?o.ids||[]:D[di].ids})});
+    D.forEach((d,i)=>{if(d.topic===t&&!used.has(d.term))DL.push({...d,k:"y"+i,ours:0,q:(d.kind==="theorem"?"State ":"Define ")+d.term.replace(/^(\w)(?=[a-z])/,c=>c.toLowerCase())+"."})})});return DL}
+function drawDefs(){const L=$("#dfl"),A=defList(),tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id;
+  if(!L.dataset.r){let h="",cur="";
+    A.forEach(d=>{if(d.topic!==cur){cur=d.topic;h+=`<h3 class="sht dth${TORD.includes(cur)?"":" ot"}" id="df-${esc(cur)}" data-t="${esc(cur)}" style="--c:${TORD.includes(cur)?cur[0]==="C"?"var(--safe)":"var(--bonus)":"var(--warn)"}">${esc(tn(cur))}${TORD.includes(cur)?"":' <span class="kd sk">Outer circle</span>'}</h3>`}
+      h+=`<article class="card def${d.ours?" own":""}" data-k="${d.k}"><h3>${esc(d.term)} <span class="kd">${d.kind==="theorem"?"Theorem / formula":"Definition"} · Section ${esc(d.section)}</span><span class="nb">${d.ours?"Class note":"Senior's note (Yaad Bhai)"}</span></h3>
+      ${d.ids.length?`<div class="ask">Asked in ${d.ids.length} ${d.ids.length>1?"papers":"paper"}: ${d.ids.map(id=>`<button data-top="${esc(d.topic)}" title="Open the topic">${esc(qLabel(id))}</button>`).join("")}</div>`:`<div class="ask">Not asked in the question bank yet</div>`}
+      <p class="dq"><b>Question:</b> ${esc(d.q||"")}</p><p class="dt"><b>Answer:</b> ${d.text||""}</p>${d.slip?`<p class="slipn">${d.slip}</p>`:""}${d.slides||""}${d.src?`<p class="src">From: ${esc(d.src)}</p>`:""}</article>`});
+    L.innerHTML=h;jumpBar($("#dfj"),"df",[...new Set(A.map(d=>d.topic))]);L.querySelectorAll("img.slide").forEach(im=>im.loading="lazy");slides(L);
+    try{renderMathInElement(L,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
+    L.onclick=e=>{const b=e.target.closest("[data-top]");if(b)openTopic(b.dataset.top)};L.dataset.r=1}
+  const q=$("#dfq").value.trim().toLowerCase(),M={};let n=0;A.forEach(d=>M[d.k]=d);
+  L.querySelectorAll(".def").forEach(a=>{const d=M[a.dataset.k];const ok=(dfS==="all"||d.section===dfS)&&(!dfK||d.kind===dfK)&&(!q||(d.term+" "+(d.text||"")).toLowerCase().includes(q));a.hidden=!ok;n+=ok});
+  L.querySelectorAll(".dth").forEach(h=>{let e=h.nextElementSibling,v=false;while(e&&!e.classList.contains("dth")){if(!e.hidden)v=true;e=e.nextElementSibling}h.hidden=!v});
+  $("#dfn").textContent=`${n} of ${A.length} shown`;
+}
+$("#dfq").oninput=drawDefs;
+document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{dfS=b.dataset.ds;document.querySelectorAll("[data-ds]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawDefs()});
+document.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{dfK=dfK===b.dataset.dk?"":b.dataset.dk;document.querySelectorAll("[data-dk]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.dk===dfK));drawDefs()});
+const TABS=["study","defs","short","formulas"],HASH={defs:"#definitions",short:"#short-definitions",formulas:"#formulas"};
+const hashTab=()=>Object.keys(HASH).find(k=>HASH[k]===location.hash);
+const curTab=()=>TABS.find(t=>!$("#tab-"+t).hidden)||"study";
+function drawShort(){const S=window.SHORT,B=$("#shb");if(!S||B.dataset.r)return;const D=window.DEFS||[];
+  const col=t=>t[0]==="C"?"var(--safe)":"var(--bonus)";
+  jumpBar($("#shj"),"sh",S.groups.flatMap(g=>g.topics));
+  B.innerHTML=S.groups.map(g=>`<div class="shg"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="sh-${t}" style="--c:${col(t)}">${esc(S.names[t])}</h3><div class="shl">`+(S.defs[t]||D.filter(d=>d.topic===t).map(d=>({t:d.term,s:d.text}))).filter(d=>!d.core||defList().some(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))).map(d=>{const A=defList(),it=A.find(x=>x.ours&&(x.defs===d.t||x.term.toLowerCase()===d.t.toLowerCase()))||A.find(x=>!x.ours&&x.term===d.t),i=D.findIndex(x=>x.term===d.t),n=it?it.ids.length:0;
+    return `<div class="shc" style="--c:${col(t)}"><b>${esc(d.t)}</b><p>${(it&&it.slip?(A.find(x=>!x.ours&&x.term===it.defs)||{}).text:it&&it.text)||d.s}</p><div class="mt">${n>=3?`<span class="hot">Asked ${n} times</span>`:n?`<span>Asked ${n} time${n>1?"s":""}</span>`:'<span class="cr">Core</span>'}${it&&it.src?`<span>${esc(it.ours?"Class note":"Yaad Bhai")}: ${esc(it.src.replace(/^(Class \([\w ]+\)|Yaad Bhai) /,""))}</span>`:""}${it?`<button data-dk="${it.k}">Full note →</button>`:""}</div></div>`}).join("")+`</div>`).join("")).join("");
+  try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}
+  B.onclick=e=>{const b=e.target.closest("[data-dk]");if(!b)return;showTab("defs");dfS="all";dfK="";$("#dfq").value="";
+    document.querySelectorAll("[data-ds]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ds==="all"));document.querySelectorAll("[data-dk]").forEach(x=>x.setAttribute("aria-pressed","false"));drawDefs();
+    bump(document.querySelector(`#dfl .def[data-k="${b.dataset.dk}"]`))};B.dataset.r=1}
+function drawFx(){const S=window.SHORT,B=$("#fxb");if(!S||B.dataset.r)return;const col=t=>t[0]==="C"?"var(--safe)":"var(--bonus)";
+  jumpBar($("#fxj"),"fx",S.groups.flatMap(g=>g.topics));
+  B.innerHTML=S.groups.map(g=>`<div class="shg${g.other?" ot":""}"><h2>${esc(g.name)}</h2><span>${esc(g.note)}</span></div>`+g.topics.map(t=>`<h3 class="sht" id="fx-${t}" style="--c:${g.other?"var(--warn)":col(t)}">${esc(S.names[t])}</h3><div class="fxl">`+(S.formulas[t]||[]).map(f=>`<div class="fr${g.other?" ot":""}" style="--c:${g.other?"var(--warn)":col(t)}"><span class="fn">${f.n}</span><div class="ff">$$${f.f}$$</div><p class="fw">${f.w}</p></div>`).join("")+`</div>`).join("")).join("");
+  try{renderMathInElement(B,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}B.dataset.r=1}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth"})});
+function showTab(t){t=TABS.includes(t)?t:"study";const v0=(history.state||{}).view;if(!NAV.pop&&v0!==undefined&&v0!==t)navPush({view:t});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  TABS.forEach(k=>$("#tab-"+k).hidden=k!==t);if(t==="defs")drawDefs();if(t==="short")drawShort();if(t==="formulas")drawFx();
+  store.set("m2209-tab",t);if(!NAV.pop&&(v0===undefined||v0===t))history.replaceState({...(history.state||{}),view:t},"",navUrl(t))}
+// Browser Back/Forward: every jump (tab, topic popup, search result) is a history step.
+const NAV={pop:false,closing:false,topic:null};
+const navUrl=v=>HASH[v]||location.pathname+location.search;
+function navNow(){const d=$("#dlg");if(d.open&&NAV.topic)return{view:"topic",topic:NAV.topic};
+  if(!$("#sres").hidden&&$("#sq").value.trim())return{view:"search",q:$("#sq").value,sS,sT};return{view:curTab()}}
+function navSnap(extra){const d=$("#dlg");history.replaceState({...(history.state||{}),...navNow(),...(extra||{}),y:scrollY,dy:d.open?d.scrollTop:0,dby:d.open?$("#dlg-body").scrollTop:0},"",location.href)}
+function navPush(st){if(NAV.pop)return;if(NAV.snapped)NAV.snapped=false;else navSnap();history.pushState(st,"",navUrl(st.view==="topic"||st.view==="search"?"study":st.view))}
+addEventListener("popstate",e=>{const st=e.state||{view:"study"};NAV.pop=true;
+  try{showTab(TABS.includes(st.view)?st.view:"study");const d=$("#dlg");
+    if(st.view==="topic"){if(!d.open||NAV.topic!==st.topic)openTopic(st.topic);requestAnimationFrame(()=>{d.scrollTop=st.dy||0;$("#dlg-body").scrollTop=st.dby||0})}
+    else if(d.open){NAV.closing=true;d.close()}
+    if(st.view==="search"){$("#sq").value=st.q||"";sS=st.sS||"all";sT=st.sT||"";
+      document.querySelectorAll("[data-ss]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ss===sS));document.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.st===sT));runSearch()}
+    else $("#sres").hidden=true;
+    if(st.view!=="topic")requestAnimationFrame(()=>scrollTo(0,st.y||0));
+  }finally{NAV.pop=false}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+addEventListener("hashchange",()=>{const t=hashTab();if(t)showTab(t)});
+// Search (Study tab)
+const strip=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").replace(/\\[a-zA-Z]+/g," ").replace(/[${}^_]/g," ").replace(/\s+/g," ").trim();
+const tSec=id=>/^(T|S2)/.test(id)?"B":"A"; // statistics and Legendre are Section B in 2025
+let SIX=null,sS="all",sT="";
+function buildIndex(){const I=[],tn=id=>(TOPICS.find(t=>t.id===id)||{}).name||id;
+  TOPICS.forEach(t=>I.push({ty:"t",sec:tSec(t.id),title:t.name,sub:RINGS[t.ring].name,a:t.name+" "+t.short.join(" "),b:t.why,go:()=>openTopic(t.id)}));
+  allQ().forEach(q=>{const n=NOTE(q.id);I.push({ty:"q",sec:+String(q.q)[0]<=4?"A":"B",id:q.id,title:`${q.year} Q${q.q}`,sub:`${tn(q.topic)} · ${q.marks} marks`,
+    a:`${q.year} Q${q.q} ${q.q} ${q.id} `+strip(q.text||q.q),b:strip(q.sol)+" "+(n?strip(n.slides.replace(/alt="([^"]*)"/g," $1 "))+" "+strip(n.work)+" "+strip(n.write):""),topic:q.topic})});
+  Object.entries(window.VIDEOS||{}).forEach(([tid,vs])=>vs.forEach(v=>I.push({ty:"v",sec:tSec(tid),title:v.title,sub:`${tn(tid)} · ${v.gp?"GP Sir":"Other channel"}`,a:v.title+(v.gp?" GP Sir Gajendra Purohit":""),b:(v.segments||[]).map(s=>s.covers).join(" ")+" "+(v.method||""),topic:tid,vt:v.title})));
+  defList().forEach(d=>I.push({ty:d.kind==="theorem"?"theorem":"definition",sec:d.section,title:d.term,sub:`${d.ours?"Class note":"Senior's note"} · asked ${d.ids.length}x`,a:d.term,b:strip(d.text),dk:d.k}));
+  const AL=[[/\bc-r\b/g," c-r cauchy riemann"],[/\bsd\b/g," sd standard deviation"],[/\bmd\b/g," md mean deviation"],[/\bqd\b/g," qd quartile deviation"],[/\bcv\b/g," cv coefficient of variation"],[/\bpdf\b/g," pdf probability density"],[/\bpmf\b/g," pmf probability mass"],[/\bβ1\b|\bβ2\b/g," $& beta skewness kurtosis"]],ex=t=>AL.reduce((t,[r,w])=>t.replace(r,w),t.toLowerCase());
+  I.forEach(x=>{x.al=ex(x.a);x.bl=ex(x.b);x.tl=x.title.toLowerCase()});return I}
+function qid(q){const m=q.match(/(?:(20\d\d)\s*)?q?\s*(\d)\s*\(?([a-e])\)?/i);return m?{y:m[1],k:(m[2]+m[3]).toLowerCase()}:null}
+function score(x,q,ws,qi){let s=0;
+  if(x.tl===q)s+=200;else if(x.tl.startsWith(q))s+=120;else if(x.tl.includes(q))s+=80;else if(x.al.includes(q))s+=50;else if(x.bl.includes(q))s+=20;
+  let hit=0;for(const w of ws){if(x.tl.includes(w)){s+=15;hit++}else if(x.al.includes(w)){s+=8;hit++}else if(x.bl.includes(w)){s+=3;hit++}}
+  if(qi&&x.ty==="q"){const k=x.id.slice(5);if(k===qi.k&&(!qi.y||x.id.startsWith(qi.y)))s+=300}
+  if(!hit&&s<50)return 0;if(s<50&&hit<Math.ceil(ws.length*.6))return 0;if(hit<ws.length)s*=hit/ws.length*.5;
+  if(x.ty==="q")s+=(+x.id.slice(0,4)-2015)*.3;return s*({definition:1.15,theorem:1.15,t:1.1,v:.95}[x.ty]||1)}
+function snip(x,q,ws){const txt=x.bl.includes(q)||ws.some(w=>!x.al.includes(w)&&x.bl.includes(w))?x.b:x.a;const l=txt.toLowerCase();
+  let i=l.indexOf(q);if(i<0)i=Math.min(...ws.map(w=>{const j=l.indexOf(w);return j<0?1e9:j}));if(i>=1e9)i=0;
+  const t=(i>50?"…":"")+txt.slice(Math.max(0,i-50),i+110)+(txt.length>i+110?"…":"");const W=ws.filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(!W.length)return esc(t);return t.split(new RegExp("("+W.join("|")+")","ig")).map((x,k)=>k%2?`<mark>${esc(x)}</mark>`:esc(x)).join("")}
+const SIC={"t": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\" fill=\"currentColor\"/></svg>", "q": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6M9 13h8M9 17h6\"/></svg>", "v": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\" fill=\"currentColor\"/></svg>", "definition": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z\"/></svg>", "theorem": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 4H6l6 8-6 8h12\"/></svg>"};
+const TYL={t:"Topic",q:"Question",v:"Video",definition:"Definition",theorem:"Theorem"},TYC={t:"var(--ink)",q:"var(--safe)",v:"var(--bonus)",definition:"var(--pass)",theorem:"var(--pass)"},TYG={t:"Open topic",q:"Go to question",v:"Go to video",definition:"Go to definition",theorem:"Go to theorem"};
+let SR=[];const STOP=new Set("a an the of and or in on at for to is are be by with over from what how find show prove define state write explain".split(" "));
+function runSearch(){const raw=$("#sq").value.trim(),q=raw.toLowerCase(),box=$("#sres");
+  if(!q){SR=[];$("#sn").textContent="Try one of these:";$("#sl").innerHTML=`<div class="ex">${["2025 1a","Laurent series","standard deviation","harmonic function","GP Sir residue","median formula"].map(e=>`<button data-ex="${e}">${e}</button>`).join("")}</div>`;box.hidden=false;return}
+  SIX=SIX||buildIndex();const ws=q.split(/[\s,?]+/).filter(w=>w&&!STOP.has(w)),qi=qid(q);if(!ws.length)ws.push(q);
+  SR=SIX.filter(x=>(sS==="all"||x.sec===sS)&&(!sT||x.ty===sT)).map(x=>({x,s:score(x,q,ws,qi)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,40);
+  $("#sn").textContent=SR.length?`${SR.length===40?"Top 40":SR.length} matches, best first`:"No match. Try fewer words.";
+  $("#sl").innerHTML=SR.map((r,i)=>`<button class="sr" role="option" data-r="${i}" style="--c:${TYC[r.x.ty]}"><span class="ic">${SIC[r.x.ty]}</span><span class="bd"><span class="ty">${TYL[r.x.ty]}</span><b>${esc(r.x.title)}</b> <span class="gs">· Section ${r.x.sec} · ${esc(r.x.sub)}</span><small>${snip(r.x,q,ws)}</small></span><span class="go">${TYG[r.x.ty]} →</span></button>`).join("");
+  box.hidden=false}
+function bump(el){if(!el)return;let d=el.closest("details");while(d){d.open=true;d=d.parentElement.closest("details")}
+  el.classList.remove("bump");void el.offsetWidth;el.scrollIntoView({block:"center",behavior:"smooth"});
+  setTimeout(()=>el.classList.add("bump"),350);[800,1600].forEach(t=>setTimeout(()=>el.scrollIntoView({block:"center"}),t));setTimeout(()=>el.classList.remove("bump"),4300)}
+function goResult(r){navSnap({view:"search",q:$("#sq").value,sS,sT});NAV.snapped=true;setTimeout(()=>NAV.snapped=false,0);$("#sq").blur();const x=r.x,q=$("#sq").value.trim().toLowerCase(),ws=q.split(/[\s,]+/).filter(Boolean);$("#sres").hidden=true;
+  if(x.ty==="t"){x.go();return}
+  if(x.ty==="definition"||x.ty==="theorem"){showTab("defs");dfS="all";dfK="";$("#dfq").value="";
+    document.querySelectorAll("[data-ds]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ds==="all"));document.querySelectorAll("[data-dk]").forEach(b=>b.setAttribute("aria-pressed","false"));drawDefs();
+    bump(document.querySelector(`#dfl .def[data-k="${x.dk}"]`));return}
+  openTopic(x.topic);const B=$("#dlg-body");
+  if(x.ty==="v"){bump([...B.querySelectorAll(".vid")].find(e=>e.dataset.vt===x.vt));return}
+  const card=B.querySelector(`[data-qid="${x.id}"]`)||[...B.querySelectorAll("[data-qids]")].find(e=>e.dataset.qids.split(" ").includes(x.id));
+  if(!card)return;const inSol=!ws.every(w=>x.al.includes(w))&&ws.some(w=>x.bl.includes(w));
+  if(inSol){const b=card.querySelector(".reveal");if(b&&b.getAttribute("aria-expanded")!=="true")b.click();
+    const s=card.querySelector(".sol"),w=ws.slice().sort((a,b)=>b.length-a.length)[0];
+    const t=s&&([...s.querySelectorAll("p,li,h4,tr,figure")].find(e=>e.textContent.toLowerCase().includes(q))||[...s.querySelectorAll("p,li,h4,tr")].find(e=>e.textContent.toLowerCase().includes(w))||[...s.querySelectorAll("img")].find(e=>(e.alt||"").toLowerCase().includes(w))?.closest("figure"));
+    bump(t||s||card)}else{const im=card.dataset.qids&&card.dataset.qids.split(" ")[0]!==x.id?card.querySelector(`img[src="q/${x.id}.png"]`):null;bump(im||card)}}
+$("#sq").addEventListener("input",runSearch);$("#sq").addEventListener("focus",()=>{runSearch();if(innerWidth<700)setTimeout(()=>$("#srch").scrollIntoView({block:"start",behavior:"smooth"}),60)});
+$("#sq").addEventListener("keydown",e=>{const L=[...document.querySelectorAll("#sl .sr")];let i=L.findIndex(b=>b.classList.contains("on"));
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!L.length)return;L[i]?.classList.remove("on");i=e.key==="ArrowDown"?(i+1)%L.length:(i<=0?L.length-1:i-1);L[i].classList.add("on");L[i].scrollIntoView({block:"nearest"})}
+  else if(e.key==="Enter"&&SR.length){e.preventDefault();goResult(SR[Math.max(0,i)])}else if(e.key==="Escape"){e.preventDefault();$("#sres").hidden=true}});
+$("#sl").addEventListener("click",e=>{const x=e.target.closest("[data-ex]");if(x){$("#sq").value=x.dataset.ex;runSearch();$("#sq").focus();return}const b=e.target.closest(".sr");if(b)goResult(SR[+b.dataset.r])});
+document.querySelectorAll("[data-ss]").forEach(b=>b.onclick=()=>{sS=b.dataset.ss;document.querySelectorAll("[data-ss]").forEach(x=>x.setAttribute("aria-pressed",x===b));runSearch();$("#sq").focus()});
+document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{sT=sT===b.dataset.st?"":b.dataset.st;document.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.st===sT));runSearch();$("#sq").focus()});
+document.addEventListener("click",e=>{if(!e.target.closest("#srch"))$("#sres").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#dlg").open)$("#sres").hidden=true});
+$("#dlg-close").onclick=()=>$("#dlg").close();
+$("#dlg").addEventListener("close",()=>{if(NAV.closing){NAV.closing=false;return}if(!NAV.pop&&(history.state||{}).view==="topic")history.back()});
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("#dlg").close()});
+drawAll();
+NAV.pop=true;showTab(hashTab()||store.get("m2209-tab"));NAV.pop=false;
+history.replaceState({view:curTab(),y:0},"",location.href);
+</script>
+</body></html>

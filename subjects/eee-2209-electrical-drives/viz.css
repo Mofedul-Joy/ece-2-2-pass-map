@@ -1,0 +1,8 @@
+/* Memory pictures: funny visual mnemonics after each answer. Theme-aware via CSS vars. */
+div.sol section.viz{margin:14px 0 4px;padding:10px 12px 12px;border:1px dashed var(--bonus);border-radius:12px;background:var(--bonus-soft)}
+div.sol section.viz h4{margin:0 0 6px;font-family:var(--f-head);font-size:15px;color:var(--bonus)}
+div.sol section.viz > svg{display:block;width:100%;max-width:560px;height:auto;margin:6px auto;color:var(--ink);font-family:var(--f-body)}
+div.sol section.viz > svg text{fill:currentColor}
+div.sol section.viz .key{font-size:13.5px;margin:6px 0 0;padding-left:18px}
+div.sol section.viz .key li{margin:2px 0}
+div.sol section.viz .tag{font-weight:600;color:var(--bonus)}
