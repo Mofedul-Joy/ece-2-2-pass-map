@@ -36,6 +36,7 @@ Start with T2, T3 and T5: least time, most marks. Calculation questions are safe
 
 ## Video priority
 - GP Sir (Dr Gajendra Purohit) first, for every topic. Another teacher only where he has no video.
+- A clip on a question card must teach what that question asks. If it only helps, `covers` says so. No match, no clip.
 - List only the part that matches the syllabus, with real timestamps read from the chapters or transcript. Never guess one.
 
 ## File map
@@ -46,13 +47,19 @@ Start with T2, T3 and T5: least time, most marks. Calculation questions are safe
 | `old.js` | `window.OLDQ`: 2015 to 2022, same shape. `sol` may be missing, then `NOTES[id].work` is shown |
 | `groups.js` | `window.GROUPS`: same question in different years. `{topic,ids,answer,gap,note}` |
 | `notes.js` | `window.NOTES[id]`: `{src,slides,write,work}`, HTML strings |
-| `videos.js` | `window.VIDEOS[topic]`: `[{title,url,id,gp,segments:[{start,end,covers}],verified,method}]` |
+| `videos.js` | `window.VIDEOS[topic]`: `[{title,url,id,gp,ch,teacher,lang,tier,rank,segments:[{start,end,covers}],verified,method}]`. `tier`: `main` = GP Sir, `alt` = other teachers (closed list). Same file: `VGAPS`, `QVIDS`, `QSEC` |
+| | `window.VGAPS[topic]`: what GP Sir's videos miss. `{concept,id,start,note}` when another video has it, `{concept,why}` when no checked video has it |
+| | `window.QVIDS[question id]`: the clips for the "Watch video" button on a card. For a group card one id with clips is enough |
+| | `window.QSEC[question id].fromthenotes`: the one clip that fits the whole answer. Used by "Watch this part" |
+| `o1.js` | `window.O1`: class note pages that are not in the main answers. `{f,fl,p:[from,to],t,w,q,note,a}`. `a:1` = Munni Miss (red), else Alhaz Sir (yellow). `q` empty = no past question asks it, so it is in the "Extra note" circle. Ticks are saved by row number in `m2209-o1`: add new rows only at the END |
+| `dksrc.js` | `window.DKSRC`: crops whose real page is dark. Used by "See actual colours" |
 | `defs.js` | `window.DEFS`: asked definitions, `ids` = the papers that asked |
 | `ours.js` | `window.OURS`: class note definitions. `defs` = the matching `term` in `defs.js` |
 | `short.js` | `window.SHORT`: topic groups, short definitions, formulas |
 | `viz.js` | `window.VIZ[id]`: memory pictures |
 | `full.js` | `window.FULL`: crop name to the full note page |
 | `q/` | Question crops, `<year>-<n><letter>.png` |
+| `s/full/` | Whole note pages, `<deck>-<page>.jpg`. A1 to B4 = Yaad Bhai. C1 statistics, C2 probability, C3 Legendre, C4 dispersion, C5 Poisson and normal = Alhaz Sir. M1 differentiation, M2 limit and continuity, M3 series, Bessel, PDE, M4 integration, M5 complex number = Munni Miss |
 | `s/`, `s/dark/` | Note crops and the dark copy with the same name |
 
 - `ids` go newest first. `ids[0]` gives the marks on a group card.
@@ -80,3 +87,5 @@ Short plain English. No em dashes, no exclamation marks. Each answer shows a pic
 - Some 2025 crops have pen marks from the scan.
 - Study hours per topic are estimates.
 - Short definitions of T7 and C4 use textbook wording. The notes have none.
+- These old parts are in the papers but not in `old.js`: 2015 4(b), 8(a), 8(b). 2016 8(a), 8(b), 8(d). 2017 5(a), 8(a), 8(b), 8(c). 2018 7(d), 8(a), 8(c). 2019 7(c), 8(a), 8(b), 8(c). 2020 6(a). 2021 4(b), 7(c), 8(c). 2022 6(c), 7(b). Many are binomial, Poisson and normal, so T6 is asked more than its count shows.
+- No checked video: 2024 5(a), 2023 1(a), and the lines without a video in `VGAPS`.
