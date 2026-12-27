@@ -6,9 +6,9 @@ Free exam preparation for KUET ECE, 2nd year 2nd term. Five subjects in one plac
 
 ## Video walkthrough
 
-[![Watch the 11 minute walkthrough](docs/video-preview.jpg)](https://drive.google.com/file/d/1Igt0j-6hxCTejZhmRXcPQxCr-d4T8AqS/view)
+[![Watch the 11 minute walkthrough](docs/video-preview.jpg)](https://ece-2-2-pass-map.vercel.app/#video)
 
-Tap the picture to play the video (11 min, Google Drive, no login).
+Tap the picture to watch it in the app (11 min, no login). You can also [watch it on Google Drive](https://drive.google.com/file/d/1Igt0j-6hxCTejZhmRXcPQxCr-d4T8AqS/view).
 
 ## Subjects
 

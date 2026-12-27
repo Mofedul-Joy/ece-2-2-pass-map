@@ -12,6 +12,7 @@ docs/ALGORITHM.md     how topics get their circle and order
 docs/ADD-A-PAPER.md   add a new year's question paper
 docs/ADD-A-SUBJECT.md make a map for a new course
 papers/<year>/        scanned question papers
+video/walkthrough.mp4 the video on the home page (the full size copy is on Google Drive)
 shared/subjects.js    the subject list: name, split, one line of advice
 shared/shell.js, .css the sidebar on every page
 subjects/<dir>/       one subject: CONTEXT.md (its rules), index.html (UI, RINGS, TOPICS), data files, pictures

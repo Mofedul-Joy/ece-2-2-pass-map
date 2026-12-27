@@ -12,7 +12,7 @@
   const cur=SUBJECTS.find(s=>here.includes("/subjects/"+s.dir+"/"));
   nav.innerHTML=`<a class="brand" href="${root+file}">ECE 2-2 Pass Map</a>${theme}<h2>Subjects</h2>`+
     SUBJECTS.map(s=>`<a href="${root}subjects/${s.dir}/${file}"${s===cur?' aria-current="page"':""}><span>${s.name}<small>${s.code}</small></span></a>`).join("")+
-    `<h2>More</h2>`+link(root+file+"#how","How to use it")+link(root+"papers/2025/ece-2k23-term-final-2025.pdf","2025 question papers","PDF, all 5 subjects")+link("https://github.com/Mofedul-Joy/ece-2-2-pass-map","Source code","GitHub");
+    `<h2>More</h2>`+link(root+file+"#video","Video walkthrough","11 min")+link(root+file+"#how","How to use it")+link(root+"papers/2025/ece-2k23-term-final-2025.pdf","2025 question papers","PDF, all 5 subjects")+link("https://github.com/Mofedul-Joy/ece-2-2-pass-map","Source code","GitHub");
   const shade=document.createElement("div");shade.className="shell-shade";
   const bar=document.createElement("div");bar.className="shell-bar";
   bar.innerHTML=`<button aria-expanded="false" aria-controls="shell"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Subjects</button><span>${cur?cur.name:"ECE 2-2 Pass Map"}</span>${theme}`;

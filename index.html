@@ -24,7 +24,7 @@
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
 main{max-width:900px;margin:0 auto;padding:36px max(18px,env(safe-area-inset-right,0px)) 72px max(18px,env(safe-area-inset-left,0px))}
 h1{font:700 clamp(32px,6vw,48px)/1.08 var(--f-head);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-h2{font:700 25px/1.2 var(--f-head);margin:48px 0 10px}
+h2{scroll-margin-top:72px;font:700 25px/1.2 var(--f-head);margin:48px 0 10px}
 p{max-width:66ch;margin:0 0 12px}.lead{font-size:18px;color:var(--muted)}
 .subs{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
 .subs a{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:18px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -33,6 +33,7 @@ p{max-width:66ch;margin:0 0 12px}.lead{font-size:18px;color:var(--muted)}
 .split{display:flex;gap:18px;align-items:start}.split span{display:block;font-size:13px;color:var(--muted)}
 .dots{display:flex;gap:4px;margin-top:5px}.dots i{width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:2px solid var(--pass)}.dots i.on{background:var(--pass)}
 ol{padding-left:22px;max-width:66ch}li{margin:0 0 8px}main p a,li a{color:var(--safe)}
+.walk{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:12px;border:1px solid var(--line);box-sizing:border-box}.valt{margin-top:10px;color:var(--muted);font-size:14px}
 .by{display:flex;align-items:center;gap:12px;margin-top:52px;color:var(--muted)}.by img{width:46px;height:46px;border-radius:50%}
 @media(max-width:620px){.subs a{grid-template-columns:1fr}.split{margin-top:8px}}
 </style><link rel="stylesheet" href="shared/shell.css"></head><body><script src="shared/subjects.js"></script><script src="shared/shell.js"></script>
@@ -41,6 +42,10 @@ ol{padding-left:22px;max-width:66ch}li{margin:0 0 8px}main p a,li a{color:var(--
 <p class="lead">Free exam preparation for KUET ECE, 2nd year 2nd term. Pick a subject and start from the green circle.</p>
 <ul class="subs" id="subs"></ul>
 <p style="margin-top:12px;color:var(--muted);font-size:14px">Filled dots show how many full questions the green circle prepares in each section. You answer 3 of 4 in each section.</p>
+<h2 id="video">Watch the walkthrough</h2>
+<p>11 minutes. It shows how the map works and how to study each subject.</p>
+<video class="walk" controls playsinline preload="none" poster="docs/video-preview.jpg" width="1280" height="720" src="video/walkthrough.mp4" aria-label="Video walkthrough of the pass map">Your browser cannot play this video.</video>
+<p class="valt">Problem with the player? <a href="https://drive.google.com/file/d/1Igt0j-6hxCTejZhmRXcPQxCr-d4T8AqS/view">Watch it on Google Drive</a>.</p>
 <h2 id="how">How to use it</h2>
 <ol>
 <li>Open a subject. The green circle in the middle is what you need to pass.</li>
