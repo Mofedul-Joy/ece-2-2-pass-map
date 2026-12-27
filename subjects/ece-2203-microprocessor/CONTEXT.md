@@ -41,16 +41,23 @@ Rule: a question counts only when the topic of EVERY part is in Ring 1. Before 2
 - Never invent a source. If the slide is wrong or simplified, say it inside the answer (example: `IN AX, 2305H`).
 
 ## Videos, in order
-1. 5 Minutes Engineering. 2. Engineering Funda. 3. Any other channel that covers the topic.
+1. 5 Minutes Engineering (`tier:"main"`). 2. Engineering Funda (`"extra"`). 3. Any other channel (`"alt"`, in the closed list).
+- One-shot (`oneshot:true`): only one real one was found, for `arch` and `addr`. The other topics have none. Do not call a normal video a one-shot.
 - Bharat Acharya Education was tried and then removed on the student's request. Do not add it back as the default.
 - Timestamps come only from chapters or transcripts. Never guess one. No marketing videos.
 
 ## Files
-- `index.html`: UI, `RINGS`, `TOPICS` (id, ring, h = hours, pre, name, short, why), search, progress.
+- `index.html`: UI with 4 tabs (Study, Definitions, Short Definitions, Formulas), `RINGS`, `TOPICS` (id, ring, h = hours, pre, name, short, why), search, progress, exam date, video player. The array order of `TOPICS` is the study order.
 - `questions.js`: `window.QUESTIONS`, papers 2025, 2024, 2023. `old.js`: `window.OLDQ`, older papers. Same shape:
   `{id, topic, year, rank, course, q:"1(a)", marks, text, src, sol, fig?, figAlt?}`. `sol` is HTML. `fig` is a table or figure printed elsewhere in the paper. Lower `rank` sorts first (2025 = -1).
 - `groups.js`: `window.GROUPS`, `{topic, ids, answer, gap}`. The same question over the years. The page shows one card with the answer of the id in `answer`, so that id must have a `sol`. `gap` prints a "Not fully covered" warning.
-- `videos.js`: `window.VIDEOS[topic] = [{title, url, id, channel, segments:[{start, end, covers}], verified, method}]`. The first two show, the rest fold.
+- `videos.js`: `window.VIDEOS[topic] = [{title, url, id, channel, tier, rank, dur, segments:[{start, end, covers}], verified, method}]`. `verified` says where the times come from: chapters, captions, or none. `noembed:true` = the owner blocks playing inside a page, so the player shows the YouTube link.
+  - `VGAPS[topic]`: what the first two teachers do not teach. `VONE[topic]`: what the one-shot covers and misses.
+  - `QVIDS[question id]`: clips for one question ("Watch video"). In a group, one id with clips is enough. No clip that teaches it, no entry.
+  - `QSEC[question id][key]`: one clip under one slide of that answer. Key = heading or slide picture name, in small letters with only a to z and 0 to 9.
+- `defs.js`: `window.DEFS`, `{term, q?, kind, section, topic, ids, text, slides, src}`. `ours.js`: empty, there is only one source. `short.js`: `window.SHORT`, `{groups, names, defs, formulas}`. The label on a card comes from the first words of `src`.
+- `o1.js`: `window.O1`, checklist of the course slides: `{f deck, z two digit page names, fl deck name, p [from, to], t topic, w what it teaches, q questions, note, img}`. Rows with questions give the "Slides ..." badge. Rows with empty `q` are the dotted "Extra slides" circle. Their pages must be in `s/full/`.
+- `dksrc.js`: `window.DKSRC`, slide crops that look the same in both themes. They get no "See actual colours" button.
 - `viz.js`: `window.VIZ[question id]`, the memory picture under an answer. `full.js`: slide crop to full slide page.
 - `q/<id>.png` question crop. `s/*.png` slide crop, `s/dark/` dark copy (same name), `s/full/` whole slide.
 - `sol.css`, `viz.css`: styles for answers and pictures. `katex/`: maths.
@@ -65,9 +72,12 @@ Rule: a question counts only when the topic of EVERY part is in Ring 1. Before 2
 7. Open every topic in a browser: every newest part must show an image and an answer.
 
 ## Writing style
-Short plain English. Show every step of a calculation. End with "How to write it in the exam". One picture once per answer. Each new slide crop needs its dark copy and a `full.js` line.
+Short plain English. Show every step of a calculation. End with "How to write it in the exam". One picture once per answer. Each new slide crop needs its dark copy and a `full.js` line. If the dark copy is the same picture, add it to `dksrc.js`.
 
 ## Known gaps
 - 82 old parts (2015 to 2018, and 2021 Q3(c)) have no written answer. All 2023, 2024 and 2025 parts have one.
-- 8087 data types, I/O comparison table and microprocessor advantages are not in the slides. Those answers are from textbooks.
+- 8087 data types and the I/O comparison table are not in the slides. Those answers are from textbooks. The microprocessor advantages are in the slides (deck `_intro`, page 5).
+- Slide mistakes: 02C page 7 says AF = 1 for 56H + 61H, the right value is 0. Counter deck page 26, scenario 2: see the note in `o1.js`.
+- 9 videos have no chapters and no usable captions, so they have no cut parts: hYV_hjwJR_M, wqZYDg_C-sE, hErD0cQIa-o, NpBYB88-oP0, Z_aS4IU89e4, LTVC8KpYBI8, 4RSUYXQm8Fc, XcNSTJgG604, mr0Za8aOm94.
+- No video was found for: methods of parallel data transfer, the four kinds of CALL, kinds of peripherals, transparent DMA mode, CPU execute cycle, absolute loader. 2024 Q5(c) and 2023 Q5(a) have no clip.
 - `asm` (8086 programs) has one short video and is rated rare.
